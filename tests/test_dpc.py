@@ -185,6 +185,11 @@ def test_ddpc_puts_the_columns_on_top(twin: TwinMicroscope) -> None:
     assert _at(charge, 4.74e-10, 0.0) < 0.0
 
 
+#: The detector signals are single precision, and a matrix product may round its rows differently by where
+#: they stand: 5e-8 with OpenBLAS's Haswell and Zen kernels, nothing with its AVX-512 ones. The field reaches 0.12.
+_RELABEL_ATOL = 1e-6
+
+
 def test_turning_the_quadrant_numbering_in_config_leaves_the_field_alone() -> None:
     """The azimuth and the sense are the geometry's, so a relabel changes nothing.
 
@@ -221,7 +226,7 @@ def test_turning_the_quadrant_numbering_in_config_leaves_the_field_alone() -> No
     b = dpc_components(_segments(rotated), _df_s(turned), _RINGS)
     for one, other in zip(a, b, strict=True):
         assert np.corrcoef(one.ravel(), other.ravel())[0, 1] > 0.9999
-        assert np.allclose(one, other, atol=1e-9)
+        assert np.abs(one - other).max() < _RELABEL_ATOL
     # And the naive reading — the same frames with the UNROTATED centres —
     # is a different field entirely, which is what gives this test its teeth.
     naive = dpc_components(_segments(rotated), _df_s(), _RINGS)
@@ -264,7 +269,7 @@ def test_turning_the_numbering_sense_in_config_leaves_the_field_alone() -> None:
     b = dpc_components(_segments(reversed_sense), _df_s(turned), _RINGS)
     for one, other in zip(a, b, strict=True):
         assert np.corrcoef(one.ravel(), other.ravel())[0, 1] > 0.9999
-        assert np.allclose(one, other, atol=1e-9)
+        assert np.abs(one - other).max() < _RELABEL_ATOL
     # Reading the reversed frames with the COUNTER-CLOCKWISE centres mirrors
     # the field about the x axis: dy flips sign, which is exactly the kind of
     # silent error an unmeasured sense would cause on the column.
