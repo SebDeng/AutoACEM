@@ -1,0 +1,318 @@
+{
+ "source": "HAADF overviews of one lamella with a Pt cap, 300 kV STEM, AutoACEM frames",
+ "frames": {
+  "overview_5560nm_195506": {
+   "field_nm": 5560.0,
+   "stage_um": [
+    -255.69907500000005,
+    226.86889200000007,
+    -8.487630000000033
+   ],
+   "tilt_deg": [
+    1.0065398823704061,
+    -0.0004855628130020178
+   ],
+   "scan_rotation_deg": -20.000000000000004,
+   "dwell_s": 2e-06,
+   "detector": "HAADF",
+   "binned_by": 2,
+   "structure_full": 0.9758909106501685,
+   "saturated_full": 0.0,
+   "why": "scan rotation -20 deg; the detector's gain was raised after it (mean 12.6k, then 43k with the Pt saturated): it does not register against the later frames, and must be refused"
+  },
+  "overview_5560nm_195835": {
+   "field_nm": 5560.0,
+   "stage_um": [
+    -254.68857000000003,
+    227.89303200000003,
+    -8.487630000000033
+   ],
+   "tilt_deg": [
+    1.0065398823704061,
+    0.0
+   ],
+   "scan_rotation_deg": -20.000000000000004,
+   "dwell_s": 2e-06,
+   "detector": "HAADF",
+   "binned_by": 2,
+   "structure_full": 0.980905017785568,
+   "saturated_full": 0.4244842529296875,
+   "why": "scan rotation -20 deg; +1.01, +1.02 um from 195506"
+  },
+  "overview_5560nm_195913": {
+   "field_nm": 5560.0,
+   "stage_um": [
+    -257.69130000000007,
+    227.89708800000005,
+    -8.487630000000033
+   ],
+   "tilt_deg": [
+    1.0065398823704061,
+    -0.0009711256260040356
+   ],
+   "scan_rotation_deg": -20.000000000000004,
+   "dwell_s": 2e-06,
+   "detector": "HAADF",
+   "binned_by": 2,
+   "structure_full": 0.9628311973078497,
+   "saturated_full": 0.14612388610839844,
+   "why": "scan rotation -20 deg; -3.00 um in x from 195835: a reversal, so with backlash"
+  },
+  "overview_5560nm_195950": {
+   "field_nm": 5560.0,
+   "stage_um": [
+    -257.695845,
+    229.40997600000006,
+    -8.487630000000033
+   ],
+   "tilt_deg": [
+    1.0065398823704061,
+    0.0004855628130020178
+   ],
+   "scan_rotation_deg": -20.000000000000004,
+   "dwell_s": 2e-06,
+   "detector": "HAADF",
+   "binned_by": 2,
+   "structure_full": 0.9637670021093249,
+   "saturated_full": 0.18103599548339844,
+   "why": "scan rotation -20 deg; +1.52 um in y from 195913, the same way as the move before"
+  },
+  "overview_2780nm_200024": {
+   "field_nm": 2780.0,
+   "stage_um": [
+    -258.298815,
+    230.53348800000006,
+    -8.487630000000033
+   ],
+   "tilt_deg": [
+    1.0065398823704061,
+    0.0004855628130020178
+   ],
+   "scan_rotation_deg": -20.000000000000004,
+   "dwell_s": 2e-06,
+   "detector": "HAADF",
+   "binned_by": 4,
+   "structure_full": 0.9294051916636102,
+   "saturated_full": 0.0030231475830078125,
+   "why": "scan rotation -20 deg, a 2.78 um field; -0.60, +1.13 um from 195950, both axes the same way as before them"
+  },
+  "overview_5560nm_201726": {
+   "field_nm": 5560.0,
+   "stage_um": [
+    -258.28821000000005,
+    228.09076200000007,
+    -7.488060000000025
+   ],
+   "tilt_deg": [
+    1.0065398823704061,
+    0.0
+   ],
+   "scan_rotation_deg": 0.0,
+   "dwell_s": 2e-06,
+   "detector": "HAADF",
+   "binned_by": 2,
+   "structure_full": 0.9652946367934979,
+   "saturated_full": 0.11070060729980469,
+   "why": "scan rotation 0; the same lamella as 195950"
+  },
+  "overview_5560nm_205319": {
+   "field_nm": 5560.0,
+   "stage_um": [
+    -258.86391000000003,
+    223.85528400000004,
+    -40.50183000000001
+   ],
+   "tilt_deg": [
+    6.90046080774628,
+    -6.401660113278389
+   ],
+   "scan_rotation_deg": 0.0,
+   "dwell_s": 2e-06,
+   "detector": "HAADF",
+   "binned_by": 2,
+   "structure_full": 0.969981566103195,
+   "saturated_full": 0.004363059997558594,
+   "why": "scan rotation 0, alpha 6.9, beta -6.4 deg"
+  },
+  "overview_5560nm_205354": {
+   "field_nm": 5560.0,
+   "stage_um": [
+    -257.01864,
+    226.04552400000003,
+    -40.50183000000001
+   ],
+   "tilt_deg": [
+    6.90046080774628,
+    -6.402631280801001
+   ],
+   "scan_rotation_deg": 0.0,
+   "dwell_s": 2e-06,
+   "detector": "HAADF",
+   "binned_by": 2,
+   "structure_full": 0.9682487504156986,
+   "saturated_full": 0.015546798706054688,
+   "why": "scan rotation 0, alpha 6.9, beta -6.4 deg; +1.85, +2.20 um from 205319"
+  },
+  "overview_5560nm_214930": {
+   "field_nm": 5560.0,
+   "stage_um": [
+    -255.37941,
+    226.07290200000003,
+    -40.50183000000001
+   ],
+   "tilt_deg": [
+    6.90046080774628,
+    -6.403116651118895
+   ],
+   "scan_rotation_deg": 0.0,
+   "dwell_s": 2e-06,
+   "detector": "HAADF",
+   "binned_by": 2,
+   "structure_full": 0.96585102593428,
+   "saturated_full": 0.0657339096069336,
+   "why": "scan rotation 0, alpha 6.9, beta -6.4 deg; +1.64, +0.02 um from 205354, 55 min later: drift included"
+  }
+ },
+ "full_frame_pairs": [
+  {
+   "reference": "overview_5560nm_195835",
+   "frame": "overview_5560nm_195913",
+   "stage_move_um": [
+    -3.0027300000000423,
+    0.0040560000000198215
+   ],
+   "shift_nm": [
+    2322.241818694827,
+    -64.07489405007392
+   ],
+   "quality": 132.5787120886477,
+   "ambiguity": 0.3731904919639301
+  },
+  {
+   "reference": "overview_5560nm_195913",
+   "frame": "overview_5560nm_195950",
+   "stage_move_um": [
+    -0.004544999999950505,
+    1.5128880000000038
+   ],
+   "shift_nm": [
+    -65.10278240304169,
+    -1437.6676204221585
+   ],
+   "quality": 171.450522352038,
+   "ambiguity": 0.35904820843202834
+  },
+  {
+   "reference": "overview_5560nm_195835",
+   "frame": "overview_5560nm_195950",
+   "stage_move_um": [
+    -3.007274999999993,
+    1.5169440000000236
+   ],
+   "shift_nm": [
+    2263.832655149319,
+    -1498.7060559234756
+   ],
+   "quality": 123.97413678990273,
+   "ambiguity": 0.38377579123578254
+  },
+  {
+   "reference": "overview_5560nm_205319",
+   "frame": "overview_5560nm_205354",
+   "stage_move_um": [
+    1.8452700000000277,
+    2.1902399999999886
+   ],
+   "shift_nm": [
+    -536.707005805544,
+    -2475.6354960520644
+   ],
+   "quality": 147.5329887912896,
+   "ambiguity": 0.3038879186603477
+  },
+  {
+   "reference": "overview_5560nm_205354",
+   "frame": "overview_5560nm_214930",
+   "stage_move_um": [
+    1.6392299999999977,
+    0.027377999999998792
+   ],
+   "shift_nm": [
+    -1460.4702000517625,
+    -464.41682219307376
+   ],
+   "quality": 127.73774807020145,
+   "ambiguity": 0.29534211023416096
+  },
+  {
+   "reference": "overview_5560nm_205319",
+   "frame": "overview_5560nm_214930",
+   "stage_move_um": [
+    3.4845000000000255,
+    2.2176179999999874
+   ],
+   "shift_nm": [
+    -1995.853849659747,
+    -2941.0018877551806
+   ],
+   "quality": 100.35190611654681,
+   "ambiguity": 0.3699393871656564
+  },
+  {
+   "reference": "overview_5560nm_195506",
+   "frame": "overview_5560nm_195835",
+   "stage_move_um": [
+    1.0105050000000233,
+    1.02413999999996
+   ],
+   "shift_nm": [
+    -953.4199675204104,
+    -832.0954774211515
+   ],
+   "quality": 35.57308903367365,
+   "ambiguity": 0.990281778870362
+  },
+  {
+   "reference": "overview_5560nm_195506",
+   "frame": "overview_5560nm_195913",
+   "stage_move_um": [
+    -1.992225000000019,
+    1.02819599999998
+   ],
+   "shift_nm": [
+    1366.388808634656,
+    -895.5154450546662
+   ],
+   "quality": 53.94446264877899,
+   "ambiguity": 0.5163508074825133
+  },
+  {
+   "reference": "overview_5560nm_195506",
+   "frame": "overview_5560nm_195950",
+   "stage_move_um": [
+    -1.9967699999999695,
+    2.5410839999999837
+   ],
+   "shift_nm": [
+    1300.3336860968175,
+    -2334.8230840970114
+   ],
+   "quality": 46.24016187753756,
+   "ambiguity": 0.457098091490719
+  },
+  {
+   "reference": "overview_5560nm_195950",
+   "frame": "overview_2780nm_200024",
+   "stage_move_um": [
+    -0.6029699999999707,
+    1.1235120000000052
+   ],
+   "shift_nm": [
+    484.5615273727609,
+    -1096.425693864611
+   ],
+   "quality": 52.342227158804135,
+   "ambiguity": 0.5070937333167994
+  }
+ ]
+}

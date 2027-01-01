@@ -1,0 +1,45 @@
+{
+  "method": "RGB annotation/chrome exclusion; threshold; local-majority infill; signed EDT",
+  "independent_observations": true,
+  "records": [
+    {
+      "name": "reference_a",
+      "fixture_sha256": "2303698da67a0eac89fd9ccab60cb88d4245d4002b69ae2b80089575f434ef93",
+      "extent_nm": [
+        600.0,
+        600.0
+      ],
+      "threshold_uint8": 100.0,
+      "contour_regularization_sigma_nm": 1.0,
+      "unobserved_fraction": 0.07922677945241607,
+      "dark_fraction_observed": 0.16549577790507713,
+      "interpretation": "screen-derived boundary hypothesis; no thickness or atomic data"
+    },
+    {
+      "name": "reference_b",
+      "fixture_sha256": "8c5515504a4ddddf669b9bbc51b582a57080eccaffcf48c7014617e732987207",
+      "extent_nm": [
+        444.1,
+        444.1
+      ],
+      "threshold_uint8": 100.0,
+      "contour_regularization_sigma_nm": 1.0,
+      "unobserved_fraction": 0.07922677945241607,
+      "dark_fraction_observed": 0.14783697197292767,
+      "interpretation": "screen-derived boundary hypothesis; no thickness or atomic data"
+    },
+    {
+      "name": "reference_c",
+      "fixture_sha256": "09c1e93cf40274980d80b530ca72fa82766969ff1dbf35a5884462592b4a62b3",
+      "extent_nm": [
+        314.0,
+        314.0
+      ],
+      "threshold_uint8": 100.0,
+      "contour_regularization_sigma_nm": 1.0,
+      "unobserved_fraction": 0.07922677945241607,
+      "dark_fraction_observed": 0.14918157129824114,
+      "interpretation": "screen-derived boundary hypothesis; no thickness or atomic data"
+    }
+  ]
+}

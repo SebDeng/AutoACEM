@@ -1,0 +1,31 @@
+# Silicon, diamond structure (Fd-3m, No. 227, origin choice 1) at room temperature.
+# a = 5.431 A. B = 0.46 A^2 at 293 K (Peng, Ren, Dudarev & Whelan, Acta Cryst. A52, 456 (1996),
+# 0.4632), as bloch.silicon() has it.
+# The whole conventional cell is listed, so the identity is the only operation needed.
+data_Si
+_chemical_formula_sum 'Si'
+_space_group_name_H-M_alt 'P 1'
+_cell_length_a 5.431
+_cell_length_b 5.431
+_cell_length_c 5.431
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_space_group_symop_operation_xyz
+'x, y, z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+Si1 Si 0.00 0.00 0.00 0.46
+Si2 Si 0.25 0.25 0.25 0.46
+Si3 Si 0.00 0.50 0.50 0.46
+Si4 Si 0.25 0.75 0.75 0.46
+Si5 Si 0.50 0.00 0.50 0.46
+Si6 Si 0.75 0.25 0.75 0.46
+Si7 Si 0.50 0.50 0.00 0.46
+Si8 Si 0.75 0.75 0.25 0.46

@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv run --extra dev ruff check .
+
+  # Each package is installed and tested on its own, so an import it does not declare fails here.
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: autoacem-optics, folder: optics }
+          - { name: autoacem-scene, folder: scene }
+          - { name: probetune, folder: probetune }
+          - { name: stemfocus, folder: stemfocus }
+          - { name: stemnav, folder: stemnav }
+          - { name: zonewalk, folder: zonewalk }
+          - { name: empadtune, folder: empadtune }
+          - { name: empadcal, folder: empadcal }
+          - { name: empadmap, folder: empadmap }
+          - { name: ptychocheck, folder: ptychocheck }
+          - { name: saedread, folder: saedread }
+          - { name: stemfind, folder: stemfind }
+          - { name: tiltrecon, folder: tiltrecon }
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: >-
+          uv run --package ${{ matrix.name }} --extra test
+          pytest packages/${{ matrix.folder }}/tests -m "not slow and not bigmem"
+
+  # Everything in tests/, on the digital twin, and the corrector tune's window.
+  autoacem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install the system libraries Qt needs
+        run: >-
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends
+          libegl1 libgl1 libglib2.0-0 libxkbcommon0 libdbus-1-3 libfontconfig1 libnss3
+          libxcomposite1 libxdamage1 libxrandr2 libxtst6 libxkbfile1 libasound2t64 libgbm1
+      - run: uv sync --extra dev
+      - run: uv run --extra dev pytest tests -m "not slow"
+      - run: uv run --extra dev pytest packages/probetune/tests/test_gui.py
+
+  # Microscope PCs run Windows, so the tools that reach a column are tested there too.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra dev
+      - run: uv run --extra dev pytest packages/probetune/tests -m "not slow"
+      - run: uv run --extra dev pytest packages/stemfocus/tests -m "not slow"
+      - run: uv run --extra dev pytest packages/stemnav/tests -m "not slow"
+      - run: uv run --extra dev pytest packages/zonewalk/tests -m "not slow"
+      - name: The console's Claude panel on ConPTY
+        run: >-
+          uv run --extra dev pytest tests/test_claude_terminal.py
+          -k "conpty or command_line or refused or collapsed"

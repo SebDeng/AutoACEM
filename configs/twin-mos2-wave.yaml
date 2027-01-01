@@ -1,0 +1,152 @@
+# The digital twin's monolayer MoS2 sample rendered through the wave-optical
+# kernel: multislice + a cached S-matrix, HAADF at 61-200 mrad (140 mm camera
+# length), 80 kV / 30 mrad / 30 pA. No hardware required.
+# The first frame builds the S-matrix (seconds); later frames reuse it.
+name: dev-twin-mos2-wave
+backend:
+  kind: twin
+  physics: wave
+  sample: mos2
+  seed: 42
+  supercell: [8, 5]        # ~2.5 x 2.7 nm; the vacancy pattern repeats with it
+  vacancy_fraction: 0.005
+  ht_v: 80000.0
+  aperture_rad: 0.030
+  probe_current_a: 30.0e-12
+  # Round residuals left on the probe after correction, SI metres. Twin
+  # state, not a driven control: nothing tunes them, they shape the probe's
+  # tails. Zero is the corrected column; raise c3_m to image through a
+  # residual Cs.
+  c3_m: 0.0
+  c5_m: 0.0
+  # The band the S-matrix is built for is the widest detector's outer angle
+  # at this camera length, bucketed and lifted 20 % clear of it (HAADF's
+  # 200 mrad -> a 240 mrad band here, the configuration validated against
+  # abTEM). Short camera lengths push that past the renderer's 300 mrad cap
+  # and are refused rather than silently built outside the paraxial regime.
+  camera_length_m: 0.140
+  # PRISM interpolation: the exit wave is truncated to an L/f window, here
+  # ~0.6 nm, which biases the ABSOLUTE HAADF fraction by a few percent
+  # (measured against abTEM: +6.9% at f = 2 on a 0.5 nm window, 0.16% at
+  # f = 1). Relative contrast is unaffected and is what transfers to the
+  # column. f = 2 shrinks the bias at 4x the S-matrix memory and build time.
+  smatrix_interpolation: 4
+  # --- Illustrative ONLY: none of the numbers below is a measurement. They
+  # exist so this example twin behaves like an instrument rather than like a
+  # perfect one: it keeps time, its sample drifts, its rows jitter. Delete the two
+  # blocks to get the noise-free, timeless twin back - every field defaults
+  # to off, and at the defaults the noise stage does not run at all.
+  # The clock is independent of time_scale below: time_scale paces the real
+  # sleeps a human watches, these advance the twin's own instrument time.
+  clock:
+    acquire_overhead_s: 0.4    # illustrative: per-acquisition set-up
+    stage_settle_s: 0.3        # illustrative: settle after a stage move
+    optics_settle_s: 0.05      # illustrative: settle after an optics write
+  noise:
+    # 0.02 nm/s of drift is a quiet room on a good day; the settle is what a
+    # 1 um stage move leaves behind. A stationary probe takes the drift and
+    # not the scan noise, so `acquire_diffraction` works on this config with
+    # scan_noise_rms_m set - nothing sweeps a parked probe (DESIGN 3.14).
+    drift_velocity_m_per_s: [2.0e-11, -1.0e-11]   # illustrative
+    drift_settle_amplitude_m: 5.0e-10             # illustrative
+    drift_settle_time_s: 2.0                      # illustrative
+    scan_noise_rms_m: 2.0e-11                     # illustrative
+    source_fwhm_m: 5.0e-11                        # illustrative
+    # A perfect detector, until a dark frame and a flat field say otherwise.
+    detector_gain: 1.0
+    detector_offset_counts: 0.0
+    readout_noise_counts: 0.0
+  # illumination is partial coherence in the DIFFRACTION plane (DESIGN §3.18):
+  # the effective source size, the chromatic defocus spread Cc*dE/E, and the
+  # drift a stationary probe accumulates while the shutter is open. All three
+  # are one incoherent sum over probe states through one potential, so an
+  # exposure costs `points**2` patterns for a source, `points` for a defocus
+  # spread and `points` again for a smear. EVERY FIELD IS OFF BY DEFAULT and
+  # NONE of them is a measurement. Without them the twin draws the honeycomb's
+  # fringes in the Ronchigram more plainly than a real camera shows them: measure
+  # your own column to fill these in. `points` must be ODD and large enough for the WIDEST
+  # active axis — the kernel computes each count from lambda and alpha and
+  # refuses a short one by name, so a first exposure will tell you the number.
+  # Here 0.5 A of source needs 9 and 6 nm of defocus spread needs 17, so 17 is
+  # what both axes are sampled at.
+  #
+  # `source_fwhm_m` is the SAME width as `noise.source_fwhm_m` set above, seen
+  # on the other path: one column has one source, and the validator refuses two
+  # different nonzero sizes for it. So this block repeats that number rather
+  # than inventing one — change it and you change it in both places, or delete
+  # whichever path you are not acquiring in. It is not double-counting: the
+  # `noise` one convolves a SCANNED IMAGE, this one sums probe states in the
+  # DIFFRACTION plane, and no one signal ever gets both.
+  #
+  #   illumination:
+  #     source_fwhm_m: 5.0e-11      # PROVISIONAL: the 0.5 A of `noise` above
+  #     defocus_spread_m: 6.0e-9    # PROVISIONAL: Cc * dE/E, one sigma
+  #     exposure_smear: false       # sample the drift across the exposure
+  #     points: 17                  # ODD nodes per active axis
+  #     apply_to_4d: false          # a 4D scan pays this PER POSITION
+  #     provisional: true
+  #
+  # beam_tilt_headroom_rad is how far a beam tilt may move the LIT APERTURE
+  # (DESIGN §3.18). 0.0 is the tilt this twin has always had: phase only, so
+  # chi(omega + tau) moves and the disc does not — which is not what a real
+  # column does, and is why every tilt-based tuning method waited on it. A
+  # nonzero value opens both the Ronchigram and the scanned path at once; the
+  # Ronchigram is free, the S-matrix is not (69 beams and 0.118 GB at 0 on
+  # this 8 x 5 cell at f = 4; 191 and 0.328 GB at 15 mrad; 331 and 0.568 GB
+  # at 30 mrad). The disc-moving part is quantised to the beam grid — 6.6
+  # mrad here, 1.65 mrad on the Ronchigram's f = 1 path — and the remainder
+  # stays in chi; both numbers are on every frame's record, each plane
+  # reporting its own quantum.
+  #
+  #   beam_tilt_headroom_rad: 0.015
+  #
+  # --- Contamination. Two different things with similar names, both off here.
+  #
+  # sample_contamination is what is ALREADY on the flake when it is loaded:
+  # a film covering `coverage` of the cell at `thickness_a` angstrom mean
+  # thickness, in patches about `patch_a` across, as carbon atoms placed by a
+  # seeded Poisson-disc sampler (DESIGN §3.16). It goes through the same
+  # multislice as the lattice, so it reaches HAADF, the Panther's rings, the
+  # Ronchigram and a 4D pattern from one model. coverage: 0 is a clean flake
+  # and is the default; the values below are a realistic patchy film. It is
+  # not free: `thickness_a` is the mask's MEAN and the field peaks two to
+  # three times higher, so a 1 nm film takes the shipped 8 x 5 cell from 4
+  # slices to about 30 and its S-matrix from 4.1 s to 27 s at f = 2.
+  #
+  #   sample_contamination:
+  #     coverage: 0.4           # fraction of the cell under the film
+  #     thickness_a: 10.0       # mean thickness WHERE it covers, angstrom
+  #     patch_a: 20.0           # patch size, angstrom
+  #     seed: 0
+  #     side: top               # top | bottom | both ("both" is twice the mass)
+  #
+  # contamination is how the film GROWS under the beam, which is a property
+  # of the column and its vacuum rather than of the flake. The rate is
+  # ZERO by default. To measure it, scan a spot and time the darkening. A zero
+  # means that no rate was given, not that a column is clean, and at zero
+  # no thickness map is built at all. Leave `provisional` alone until the
+  # number is a measurement: it is the twin's own record of that, and
+  # `autoacem doctor` prints the flag beside the rate.
+  # max_thickness_a and rebuild_step_a are execution bounds, not site facts:
+  # the cap keeps a runaway burn out of a thousand-slice multislice, and the
+  # step is how far the film's mean must move before the sample is
+  # re-atomised and the S-matrix rebuilt (~14 s on this 8 x 5 cell at f = 4,
+  # so a burn that crosses the step every few frames pays it every few
+  # frames). deposit_sigma_m is the footprint a PARKED probe grows its film
+  # over, in SI metres; null borrows crater_radius_m, the sputtering crater's
+  # own sigma, because it is the same probe.
+  #
+  #   contamination:
+  #     growth_a_per_e_per_a2: 1.0e-4   # PROVISIONAL: measure it, do not guess
+  #     max_thickness_a: 50.0
+  #     rebuild_step_a: 0.5
+  #     deposit_sigma_m: null
+  #     provisional: true
+  #
+  # A park and a diffraction exposure always deposit their dose. Growth from
+  # IMAGING — a raster or a 4D scan — also needs dose_from_imaging: true,
+  # because the twin grows the film from the same ledger entries it charges
+  # dose to.
+  time_scale: 0.0
+data:
+  root: outputs

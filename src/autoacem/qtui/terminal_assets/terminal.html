@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+  The Claude panel's terminal (DESIGN §3.26): xterm.js, driven over a QWebChannel by
+  autoacem/qtui/terminal_view.py. This page holds no state worth keeping; the
+  process lives in Python and a reload only redraws.
+
+  OSC 52 (a program setting the clipboard) is honoured for writing only.
+
+  Keys the page decides itself, because a browser would get them wrong for a
+  terminal: Ctrl+C copies when there is a selection (VS Code's rule) and is ^C
+  otherwise; Ctrl+V asks the console, which pastes text or, for an image, sends
+  the CLI its own image-paste key; Shift+Enter is a newline in the prompt
+  (Claude Code binds chat:newline to Ctrl+J). Right-click copies a selection or
+  pastes, as Windows Terminal does. Ctrl+wheel resizes the font.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="xterm.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #ffffff; }
+  #terminal { position: absolute; top: 4px; right: 0; bottom: 0; left: 8px; }
+</style>
+<script src="xterm.js"></script>
+<script src="addon-fit.js"></script>
+<script src="addon-web-links.js"></script>
+<script src="addon-unicode11.js"></script>
+</head>
+<body>
+<div id="terminal"></div>
+<script>
+"use strict";
+(function () {
+  const isMac = /Mac/.test(navigator.platform);
+  const host = document.getElementById("terminal");
+  const params = new URLSearchParams(window.location.search);
+  const term = new Terminal({
+    allowProposedApi: true, // the unicode11 width table is a proposed API
+    cursorBlink: true,
+    fontFamily:
+      '"Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", "Noto Sans Mono", ' +
+      '"Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", monospace',
+    fontSize: Number(params.get("font")) || 13,
+    lineHeight: 1.1,
+    scrollback: 10000,
+    macOptionIsMeta: true,
+  });
+  const fit = new FitAddon.FitAddon();
+  term.loadAddon(fit);
+  term.loadAddon(new Unicode11Addon.Unicode11Addon());
+  term.unicode.activeVersion = "11";
+
+  let bridge = null;
+  const openUrl = (event, uri) => {
+    if (bridge) bridge.js_open_url(uri);
+  };
+  term.loadAddon(new WebLinksAddon.WebLinksAddon(openUrl));
+  term.options.linkHandler = { activate: openUrl, allowNonHttpProtocols: false };
+  term.open(host);
+
+  // OSC 52 — a program setting the clipboard (Claude Code's "c to copy" and
+  // /copy). Writing only: a query ("?") is never answered, so nothing printed
+  // into this terminal can read the operator's clipboard.
+  term.parser.registerOscHandler(52, (data) => {
+    const payload = data.slice(data.indexOf(";") + 1);
+    if (!bridge || payload === "?" || payload === "") return true;
+    try {
+      const bytes = Uint8Array.from(atob(payload), (c) => c.charCodeAt(0));
+      bridge.js_copy(new TextDecoder().decode(bytes));
+    } catch (e) { /* not base64: ignore */ }
+    return true;
+  });
+
+  function refit() {
+    // A hidden dock measures 0 x 0; fit() then has nothing to say.
+    if (host.clientWidth === 0 || host.clientHeight === 0) return;
+    try { fit.fit(); } catch (e) { /* not laid out yet */ }
+  }
+  new ResizeObserver(refit).observe(host);
+
+  function copySelection() {
+    if (term.hasSelection()) {
+      bridge.js_copy(term.getSelection());
+      term.clearSelection();
+    }
+  }
+
+  function keyAction(ev) {
+    const primary = isMac ? ev.metaKey : ev.ctrlKey;
+    if (ev.code === "KeyC" && ((primary && !ev.shiftKey && !ev.altKey && term.hasSelection())
+                               || (ev.ctrlKey && ev.shiftKey && !ev.altKey))) {
+      return copySelection;
+    }
+    if (ev.code === "KeyV" && primary && !ev.altKey) {
+      return () => bridge.js_paste();
+    }
+    if (ev.key === "Enter" && ev.shiftKey && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
+      return () => bridge.js_input("\n");
+    }
+    return null;
+  }
+
+  term.attachCustomKeyEventHandler((ev) => {
+    if (!bridge) return true;
+    const action = keyAction(ev);
+    if (!action) return true;
+    if (ev.type === "keydown") {
+      action();
+      ev.preventDefault();
+    }
+    return false; // and swallow the keypress/keyup of the same chord
+  });
+
+  host.addEventListener("contextmenu", (ev) => {
+    ev.preventDefault();
+    if (!bridge) return;
+    if (term.hasSelection()) copySelection();
+    else bridge.js_paste();
+    term.focus();
+  });
+
+  host.addEventListener("wheel", (ev) => {
+    if (!ev.ctrlKey) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const size = Math.max(8, Math.min(32, term.options.fontSize + (ev.deltaY < 0 ? 1 : -1)));
+    if (size === term.options.fontSize) return;
+    term.options.fontSize = size;
+    refit();
+    if (bridge) bridge.js_font_size(size);
+  }, { passive: false, capture: true });
+
+  window.autoacemTerminal = {
+    setTheme(theme) {
+      term.options.theme = theme;
+      document.body.style.background = theme.background;
+    },
+    focus() { term.focus(); },
+    // Read back by tests/test_claude_terminal.py; not used by the console.
+    text() {
+      const buffer = term.buffer.active;
+      const lines = [];
+      for (let i = 0; i < buffer.length; i++) {
+        lines.push(buffer.getLine(i).translateToString(true));
+      }
+      return lines.join("\n").replace(/\s+$/, "");
+    },
+    size() { return [term.cols, term.rows]; },
+  };
+
+  new QWebChannel(qt.webChannelTransport, (channel) => {
+    bridge = channel.objects.bridge;
+    bridge.output.connect((data) => term.write(data));
+    bridge.paste_text.connect((text) => term.paste(text));
+    term.onData((data) => bridge.js_input(data));
+    term.onBinary((data) => bridge.js_input(data));
+    term.onResize(({ cols, rows }) => bridge.js_resize(cols, rows));
+    refit();
+    bridge.js_ready(term.cols, term.rows);
+  });
+})();
+</script>
+</body>
+</html>

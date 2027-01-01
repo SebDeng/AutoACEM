@@ -1,0 +1,928 @@
+{
+ "source": "Lift-out half grids by shape: each layout's outline, posts, labels and marks (worlds/_liftout_spec.py LiftoutTemplate fields, lengths in um)",
+ "templates": {
+  "be_half_ring": {
+   "bottom_cut_um": 0.0,
+   "carrier_phase": "Be",
+   "carrier_thickness_um": 25.0,
+   "chord_offset_um": 560.0,
+   "disc_diameter_um": 3000.0,
+   "mount": "faces",
+   "post_count": 0,
+   "wall_fillet_um": 525.0,
+   "wall_height_um": [
+    560.0,
+    560.0
+   ],
+   "wall_round_um": 10.0,
+   "wall_slope_deg": [
+    0.0,
+    0.0
+   ],
+   "wall_x_um": [
+    1020.0,
+    1020.0
+   ]
+  },
+  "carbon_4post": {
+   "bottom_cut_um": 1228.0,
+   "bottom_notch_depth_um": 95.0,
+   "bottom_notch_top_um": 680.0,
+   "bottom_notch_width_um": 830.0,
+   "carrier_phase": "a-C",
+   "carrier_thickness_um": 70.0,
+   "chord_offset_um": 175.0,
+   "disc_diameter_um": 3000.0,
+   "end_post_height_um": 190.0,
+   "end_post_notch_um": 34.6,
+   "end_post_shape": "v",
+   "end_post_width_um": 120.0,
+   "post_count": 4,
+   "post_draft_deg": 0.5,
+   "post_height_um": 120.0,
+   "post_pitch_um": 300.0,
+   "post_root_fillet_um": 8.0,
+   "post_shape": "flat",
+   "post_tip_round_um": 5.0,
+   "post_width_um": 60.0,
+   "wall_fillet_um": 10.0,
+   "wall_height_um": [
+    390.0,
+    390.0
+   ],
+   "wall_round_um": 10.0,
+   "wall_slope_deg": [
+    44.0,
+    44.0
+   ],
+   "wall_x_um": [
+    955.0,
+    955.0
+   ]
+  },
+  "carbon_v_2post": {
+   "bottom_cut_um": 1228.0,
+   "bottom_notch_depth_um": 95.0,
+   "bottom_notch_top_um": 680.0,
+   "bottom_notch_width_um": 830.0,
+   "carrier_phase": "a-C",
+   "carrier_thickness_um": 70.0,
+   "chord_offset_um": 175.0,
+   "disc_diameter_um": 3000.0,
+   "marks": [
+    {
+     "kind": "text",
+     "post": 0,
+     "role": "post_label",
+     "size_um": 350.0,
+     "stroke_um": 34.0,
+     "text": "I",
+     "through": 0,
+     "x_um": -345.0,
+     "y_um": -325.0
+    },
+    {
+     "kind": "text",
+     "post": 1,
+     "role": "post_label",
+     "size_um": 350.0,
+     "spacing": 0.097,
+     "stroke_um": 34.0,
+     "text": "II",
+     "through": 0,
+     "x_um": 305.0,
+     "y_um": -325.0
+    }
+   ],
+   "post_count": 2,
+   "post_draft_deg": 0.5,
+   "post_height_um": 300.0,
+   "post_notch_um": 30.0,
+   "post_pitch_um": 674.0,
+   "post_root_fillet_um": 10.0,
+   "post_shape": "v",
+   "post_tip_round_um": 8.0,
+   "post_width_um": 315.0,
+   "wall_fillet_um": 10.0,
+   "wall_height_um": [
+    390.0,
+    390.0
+   ],
+   "wall_round_um": 10.0,
+   "wall_slope_deg": [
+    44.0,
+    44.0
+   ],
+   "wall_x_um": [
+    955.0,
+    955.0
+   ]
+  },
+  "dotted_5post": {
+   "bottom_cut_um": 1043.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 25.0,
+   "chord_offset_um": 266.0,
+   "disc_diameter_um": 3000.0,
+   "label_dot_diameter_um": 32.0,
+   "label_dot_first_row_um": 85.0,
+   "label_dot_pitch_um": 100.0,
+   "label_dots": [
+    [
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      -0.5,
+      0
+     ],
+     [
+      0.5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    [
+     [
+      -0.5,
+      0
+     ],
+     [
+      0.5,
+      0
+     ],
+     [
+      -0.5,
+      1
+     ],
+     [
+      0.5,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      -0.5,
+      1
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      -0.5,
+      2
+     ],
+     [
+      0.5,
+      2
+     ]
+    ]
+   ],
+   "marks": [
+    {
+     "kind": "text",
+     "role": "numeral",
+     "size_um": 434.0,
+     "stroke_um": 85.0,
+     "text": "5",
+     "width_scale": 0.89,
+     "x_um": -538.0,
+     "y_um": -586.0
+    }
+   ],
+   "post_count": 5,
+   "post_draft_deg": 1.0,
+   "post_height_um": 190.0,
+   "post_pitch_um": 212.0,
+   "post_root_fillet_um": 10.0,
+   "post_shape": "round",
+   "post_tip_round_um": 5.0,
+   "post_width_um": 60.0,
+   "wall_fillet_um": 20.0,
+   "wall_height_um": [
+    260.0,
+    260.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    14.7,
+    14.7
+   ],
+   "wall_x_um": [
+    1090.0,
+    1090.0
+   ]
+  },
+  "f_mark_8post": {
+   "bottom_cut_um": 0.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 25.0,
+   "chord_offset_um": 35.0,
+   "disc_diameter_um": 3000.0,
+   "marks": [
+    {
+     "kind": "text",
+     "role": "fiducial",
+     "size_um": 243.0,
+     "stroke_um": 45.0,
+     "text": "F",
+     "width_scale": 0.53,
+     "x_um": -577.0,
+     "y_um": -268.0
+    },
+    {
+     "kind": "circle",
+     "role": "fiducial",
+     "size_um": 237.0,
+     "x_um": -1271.0,
+     "y_um": -31.0
+    },
+    {
+     "angle_deg": 180.0,
+     "kind": "triangle",
+     "role": "fiducial",
+     "size_um": 180.0,
+     "width_um": 189.0,
+     "x_um": 1269.0,
+     "y_um": -80.0
+    }
+   ],
+   "post_count": 8,
+   "post_draft_deg": 0.5,
+   "post_height_um": 190.0,
+   "post_pitch_um": 224.0,
+   "post_root_fillet_um": 10.0,
+   "post_shape": "round",
+   "post_tip_round_um": 5.0,
+   "post_width_um": 90.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    280.0,
+    280.0
+   ],
+   "wall_round_um": 15.0,
+   "wall_slope_deg": [
+    9.5,
+    9.5
+   ],
+   "wall_x_um": [
+    952.0,
+    952.0
+   ]
+  },
+  "fiducial_5post": {
+   "bottom_cut_um": 1203.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 35.0,
+   "chord_offset_um": 117.0,
+   "disc_diameter_um": 3050.0,
+   "marks": [
+    {
+     "kind": "diamond",
+     "role": "fiducial",
+     "size_um": 115.0,
+     "width_um": 75.0,
+     "x_um": -680.0,
+     "y_um": -485.0
+    },
+    {
+     "kind": "diamond",
+     "role": "fiducial",
+     "size_um": 115.0,
+     "width_um": 75.0,
+     "x_um": -680.0,
+     "y_um": -698.0
+    },
+    {
+     "kind": "diamond",
+     "role": "fiducial",
+     "size_um": 115.0,
+     "width_um": 75.0,
+     "x_um": -680.0,
+     "y_um": -914.0
+    }
+   ],
+   "post_count": 5,
+   "post_draft_deg": 0.5,
+   "post_height_um": 200.0,
+   "post_label_height_um": 130.0,
+   "post_label_stroke_um": 25.0,
+   "post_label_through": 0,
+   "post_label_width_scale": 1.1,
+   "post_label_y_um": -177.0,
+   "post_labels": "ABCDE",
+   "post_pitch_um": 232.5,
+   "post_root_fillet_um": 8.0,
+   "post_shape": "flat",
+   "post_tip_round_um": 10.0,
+   "post_width_um": 50.0,
+   "wall_fillet_um": 10.0,
+   "wall_height_um": [
+    250.0,
+    250.0
+   ],
+   "wall_round_um": 10.0,
+   "wall_slope_deg": [
+    8.0,
+    8.0
+   ],
+   "wall_x_um": [
+    985.0,
+    985.0
+   ]
+  },
+  "lettered_10post": {
+   "bottom_cut_um": 1065.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 40.0,
+   "chord_offset_um": 169.0,
+   "disc_diameter_um": 3000.0,
+   "post_count": 10,
+   "post_draft_deg": 0.5,
+   "post_height_um": 189.0,
+   "post_label_height_um": 95.0,
+   "post_label_stroke_um": 18.0,
+   "post_label_through": 0,
+   "post_label_y_um": -95.0,
+   "post_labels": "ABCDEFGHIJ",
+   "post_pitch_um": 182.4,
+   "post_root_fillet_um": 8.0,
+   "post_shape": "round",
+   "post_tip_round_um": 4.0,
+   "post_width_um": 60.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    290.0,
+    290.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    16.0,
+    16.0
+   ],
+   "wall_x_um": [
+    955.0,
+    955.0
+   ]
+  },
+  "lettered_3post": {
+   "bottom_cut_um": 1100.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 30.0,
+   "chord_offset_um": 180.0,
+   "disc_diameter_um": 3000.0,
+   "end_post_height_um": 190.0,
+   "end_post_notch_um": 50.0,
+   "end_post_shape": "v",
+   "end_post_width_um": 250.0,
+   "post_count": 3,
+   "post_draft_deg": 0.5,
+   "post_height_um": 180.0,
+   "post_label_height_um": 150.0,
+   "post_label_stroke_um": 38.0,
+   "post_label_width_scale": 1.0,
+   "post_label_y_um": -157.0,
+   "post_labels": "ABC",
+   "post_pitch_um": 307.0,
+   "post_root_fillet_um": 8.0,
+   "post_shape": "flat",
+   "post_tip_round_um": 4.0,
+   "post_width_um": 60.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    455.0,
+    455.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    15.0,
+    15.0
+   ],
+   "wall_x_um": [
+    955.0,
+    955.0
+   ]
+  },
+  "lettered_3post_side": {
+   "bottom_cut_um": 1100.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 35.0,
+   "chord_offset_um": 180.0,
+   "disc_diameter_um": 3000.0,
+   "end_post_height_um": 185.0,
+   "end_post_notch_um": 50.0,
+   "end_post_shape": "v",
+   "end_post_width_um": 250.0,
+   "post_count": 3,
+   "post_draft_deg": 0.5,
+   "post_height_um": 185.0,
+   "post_label_height_um": 150.0,
+   "post_label_stroke_um": 38.0,
+   "post_label_y_um": -165.0,
+   "post_labels": "ABC",
+   "post_pitch_um": 307.0,
+   "post_root_fillet_um": 8.0,
+   "post_shape": "flat",
+   "post_tip_round_um": 4.0,
+   "post_width_um": 60.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    0.0,
+    355.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    15.0,
+    15.0
+   ],
+   "wall_x_um": [
+    935.0,
+    955.0
+   ]
+  },
+  "lettered_4post": {
+   "bottom_cut_um": 1100.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 30.0,
+   "chord_offset_um": 180.0,
+   "disc_diameter_um": 3000.0,
+   "end_post_height_um": 205.0,
+   "end_post_notch_um": 12.0,
+   "end_post_shape": "v",
+   "end_post_width_um": 125.0,
+   "post_count": 4,
+   "post_draft_deg": 0.5,
+   "post_height_um": 210.0,
+   "post_label_height_um": 150.0,
+   "post_label_stroke_um": 38.0,
+   "post_label_y_um": -155.0,
+   "post_labels": "ABCD",
+   "post_pitch_um": 252.0,
+   "post_root_fillet_um": 8.0,
+   "post_tip_round_um": 4.0,
+   "post_width_um": 60.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    300.0,
+    300.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    15.0,
+    15.0
+   ],
+   "wall_x_um": [
+    955.0,
+    955.0
+   ]
+  },
+  "lettered_5post": {
+   "bottom_cut_um": 1062.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 40.0,
+   "chord_offset_um": 173.0,
+   "disc_diameter_um": 3000.0,
+   "post_count": 5,
+   "post_draft_deg": 0.5,
+   "post_height_um": 197.0,
+   "post_label_height_um": 130.0,
+   "post_label_stroke_um": 22.0,
+   "post_label_through": 0,
+   "post_label_y_um": -165.0,
+   "post_labels": "ABCDE",
+   "post_pitch_um": 184.5,
+   "post_root_fillet_um": 8.0,
+   "post_shape": "round",
+   "post_tip_round_um": 4.0,
+   "post_width_um": 55.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    297.0,
+    297.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    16.0,
+    16.0
+   ],
+   "wall_x_um": [
+    955.0,
+    955.0
+   ]
+  },
+  "lettered_8post": {
+   "bottom_cut_um": 1069.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 40.0,
+   "chord_offset_um": 166.0,
+   "disc_diameter_um": 3000.0,
+   "post_count": 8,
+   "post_draft_deg": 0.5,
+   "post_height_um": 189.0,
+   "post_label_height_um": 95.0,
+   "post_label_stroke_um": 18.0,
+   "post_label_through": 0,
+   "post_label_y_um": -95.0,
+   "post_labels": "ABCDEFGH",
+   "post_pitch_um": 178.4,
+   "post_root_fillet_um": 8.0,
+   "post_shape": "round",
+   "post_tip_round_um": 4.0,
+   "post_width_um": 60.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    287.0,
+    287.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    16.0,
+    16.0
+   ],
+   "wall_x_um": [
+    948.0,
+    948.0
+   ]
+  },
+  "notched_half": {
+   "bottom_cut_um": 0.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 100.0,
+   "chord_offset_um": 500.0,
+   "disc_diameter_um": 3000.0,
+   "marks": [
+    {
+     "kind": "square",
+     "role": "fiducial",
+     "size_um": 275.0,
+     "through": 0,
+     "x_um": -745.0,
+     "y_um": -316.0
+    },
+    {
+     "kind": "square",
+     "role": "fiducial",
+     "size_um": 275.0,
+     "through": 0,
+     "x_um": 745.0,
+     "y_um": -316.0
+    }
+   ],
+   "mount": "faces",
+   "post_count": 0,
+   "wall_fillet_um": 480.0,
+   "wall_height_um": [
+    500.0,
+    500.0
+   ],
+   "wall_round_um": 10.0,
+   "wall_slope_deg": [
+    0.0,
+    0.0
+   ],
+   "wall_x_um": [
+    1000.0,
+    1000.0
+   ]
+  },
+  "si_4post": {
+   "bottom_cut_um": 1110.0,
+   "carrier_phase": "Si",
+   "carrier_thickness_um": 100.0,
+   "chord_offset_um": 97.0,
+   "disc_diameter_um": 3000.0,
+   "marks": [
+    {
+     "kind": "circle",
+     "role": "fiducial",
+     "size_um": 131.0,
+     "x_um": -788.0,
+     "y_um": -364.0
+    }
+   ],
+   "post_count": 4,
+   "post_draft_deg": 0.0,
+   "post_height_um": 190.0,
+   "post_pitch_um": 308.0,
+   "post_root_fillet_um": 5.0,
+   "post_shape": "flat",
+   "post_tip_round_um": 3.0,
+   "post_width_um": 80.0,
+   "wall_fillet_um": 40.0,
+   "wall_height_um": [
+    375.0,
+    375.0
+   ],
+   "wall_round_um": 10.0,
+   "wall_slope_deg": [
+    14.7,
+    14.7
+   ],
+   "wall_x_um": [
+    985.0,
+    985.0
+   ]
+  },
+  "sin_window_electrodes": {
+   "bottom_cut_um": 2040.0,
+   "carrier_phase": "Si",
+   "carrier_thickness_um": 100.0,
+   "chord_offset_um": -650.0,
+   "disc_diameter_um": 3020.0,
+   "electrode_count": 4,
+   "electrode_lead_um": 270.0,
+   "electrode_nm": 200.0,
+   "electrode_pad_pitch_um": 606.0,
+   "electrode_pad_top_um": 763.0,
+   "electrode_pad_um": [
+    380.0,
+    400.0
+   ],
+   "electrode_phase": "Au",
+   "electrode_tip_depth_um": 20.0,
+   "electrode_tip_pitch_um": 60.0,
+   "electrode_tip_um": 12.0,
+   "facets": [
+    [
+     73.2,
+     953.0
+    ],
+    [
+     -28.6,
+     1439.0
+    ],
+    [
+     -55.5,
+     1459.0
+    ]
+   ],
+   "membrane_nm": 400.0,
+   "membrane_phase": "SiNx",
+   "mount": "window",
+   "post_count": 2,
+   "post_draft_deg": 0.0,
+   "post_height_um": 35.0,
+   "post_pitch_um": 680.0,
+   "post_root_fillet_um": 5.0,
+   "post_shape": "round",
+   "post_tip_round_um": 5.0,
+   "post_width_um": 120.0,
+   "wall_x_um": [
+    0.0,
+    0.0
+   ],
+   "window_depth_um": 100.0,
+   "window_width_um": 500.0
+  },
+  "single_post": {
+   "bottom_cut_um": 1229.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 35.0,
+   "chord_offset_um": 85.0,
+   "disc_diameter_um": 3000.0,
+   "marks": [
+    {
+     "kind": "text",
+     "role": "numeral",
+     "size_um": 485.0,
+     "stroke_um": 80.0,
+     "text": "1",
+     "width_scale": 0.4,
+     "x_um": -569.0,
+     "y_um": -623.0
+    }
+   ],
+   "post_count": 1,
+   "post_draft_deg": 0.5,
+   "post_height_um": 190.0,
+   "post_notch_um": 75.0,
+   "post_root_fillet_um": 10.0,
+   "post_shape": "v",
+   "post_tip_round_um": 5.0,
+   "post_width_um": 250.0,
+   "post_x_um": [
+    10.0
+   ],
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    290.0,
+    290.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    15.0,
+    15.0
+   ],
+   "wall_x_um": [
+    1088.0,
+    1088.0
+   ]
+  },
+  "two_post": {
+   "bottom_cut_um": 1222.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 35.0,
+   "chord_offset_um": 98.0,
+   "disc_diameter_um": 3000.0,
+   "marks": [
+    {
+     "kind": "text",
+     "role": "numeral",
+     "size_um": 535.0,
+     "stroke_um": 55.0,
+     "text": "2",
+     "width_scale": 0.63,
+     "x_um": -591.0,
+     "y_um": -585.0
+    }
+   ],
+   "post_count": 2,
+   "post_draft_deg": 0.5,
+   "post_height_um": 190.0,
+   "post_notch_um": 75.0,
+   "post_pitch_um": 756.0,
+   "post_root_fillet_um": 10.0,
+   "post_shape": "v",
+   "post_tip_round_um": 5.0,
+   "post_width_um": 250.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    300.0,
+    300.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    14.0,
+    14.0
+   ],
+   "wall_x_um": [
+    1078.0,
+    1078.0
+   ]
+  },
+  "v_end_3post": {
+   "bottom_cut_um": 1230.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 35.0,
+   "chord_offset_um": 85.0,
+   "disc_diameter_um": 3000.0,
+   "end_post_notch_um": 30.0,
+   "end_post_shape": "v",
+   "end_post_width_um": 180.0,
+   "post_count": 3,
+   "post_draft_deg": 0.5,
+   "post_height_um": 200.0,
+   "post_label_height_um": 220.0,
+   "post_label_stroke_um": 25.0,
+   "post_label_width_scale": 0.9,
+   "post_label_y_um": -197.0,
+   "post_labels": "123",
+   "post_pitch_um": 442.0,
+   "post_root_fillet_um": 8.0,
+   "post_tip_round_um": 5.0,
+   "post_width_um": 80.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    290.0,
+    290.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    14.0,
+    14.0
+   ],
+   "wall_x_um": [
+    1075.0,
+    1075.0
+   ]
+  },
+  "v_end_4post": {
+   "bottom_cut_um": 1230.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 35.0,
+   "chord_offset_um": 85.0,
+   "disc_diameter_um": 3000.0,
+   "end_post_notch_um": 30.0,
+   "end_post_shape": "v",
+   "end_post_width_um": 180.0,
+   "post_draft_deg": 0.5,
+   "post_height_um": 200.0,
+   "post_label_height_um": 220.0,
+   "post_label_stroke_um": 25.0,
+   "post_label_width_scale": 0.9,
+   "post_label_y_um": -197.0,
+   "post_labels": "1234",
+   "post_root_fillet_um": 8.0,
+   "post_shape": "flat",
+   "post_tip_round_um": 5.0,
+   "post_width_um": 80.0,
+   "post_x_um": [
+    -468.0,
+    -150.0,
+    150.0,
+    468.0
+   ],
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    290.0,
+    290.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    14.0,
+    14.0
+   ],
+   "wall_x_um": [
+    1075.0,
+    1075.0
+   ]
+  },
+  "v_end_5post": {
+   "bottom_cut_um": 1230.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 25.0,
+   "chord_offset_um": 85.0,
+   "disc_diameter_um": 3000.0,
+   "post_count": 5,
+   "post_draft_deg": 0.5,
+   "post_height_um": 200.0,
+   "post_label_height_um": 220.0,
+   "post_label_stroke_um": 25.0,
+   "post_label_width_scale": 0.9,
+   "post_label_y_um": -197.0,
+   "post_labels": "12345",
+   "post_pitch_um": 222.0,
+   "post_root_fillet_um": 8.0,
+   "post_tip_round_um": 5.0,
+   "post_width_um": 60.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    290.0,
+    290.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    14.0,
+    14.0
+   ],
+   "wall_x_um": [
+    1075.0,
+    1075.0
+   ]
+  },
+  "v_end_8post": {
+   "bottom_cut_um": 1230.0,
+   "carrier_phase": "Cu",
+   "carrier_thickness_um": 25.0,
+   "chord_offset_um": 85.0,
+   "disc_diameter_um": 3000.0,
+   "post_count": 8,
+   "post_draft_deg": 0.5,
+   "post_height_um": 200.0,
+   "post_label_height_um": 220.0,
+   "post_label_stroke_um": 25.0,
+   "post_label_width_scale": 0.75,
+   "post_label_y_um": -197.0,
+   "post_labels": "12345678",
+   "post_pitch_um": 221.0,
+   "post_root_fillet_um": 8.0,
+   "post_tip_round_um": 5.0,
+   "post_width_um": 60.0,
+   "wall_fillet_um": 15.0,
+   "wall_height_um": [
+    290.0,
+    290.0
+   ],
+   "wall_round_um": 8.0,
+   "wall_slope_deg": [
+    14.0,
+    14.0
+   ],
+   "wall_x_um": [
+    1075.0,
+    1075.0
+   ]
+  }
+ }
+}

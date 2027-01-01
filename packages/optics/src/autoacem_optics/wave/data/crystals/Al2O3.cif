@@ -1,0 +1,54 @@
+# Aluminium oxide, corundum (R-3c, No. 167), hexagonal axes.
+# a = 4.7589 A, c = 12.991 A, Al z = 0.3521, O x = 0.3065: Finger & Hazen,
+# J. Appl. Phys. 49, 5823 (1978), doi:10.1063/1.324598. B: ASSUMED 0.4 A^2.
+# Every atom of the cell is listed (from autoacem_scene.crystals), so the
+# identity is the only operation needed.
+data_Al2O3
+_chemical_formula_sum 'Al2 O3'
+_space_group_name_H-M_alt 'P 1'
+_cell_length_a 4.7589
+_cell_length_b 4.7589
+_cell_length_c 12.991
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+loop_
+_space_group_symop_operation_xyz
+'x, y, z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+Al1 Al 0.000000 0.000000 0.352100 0.4
+Al2 Al 0.000000 0.000000 0.147900 0.4
+Al3 Al 0.000000 0.000000 0.647900 0.4
+Al4 Al 0.000000 0.000000 0.852100 0.4
+O1 O 0.306500 0.000000 0.250000 0.4
+O2 O 0.000000 0.306500 0.250000 0.4
+O3 O 0.693500 0.693500 0.250000 0.4
+O4 O 0.693500 0.000000 0.750000 0.4
+O5 O 0.000000 0.693500 0.750000 0.4
+O6 O 0.306500 0.306500 0.750000 0.4
+Al5 Al 0.666667 0.333333 0.685433 0.4
+Al6 Al 0.666667 0.333333 0.481233 0.4
+Al7 Al 0.666667 0.333333 0.981233 0.4
+Al8 Al 0.666667 0.333333 0.185433 0.4
+O7 O 0.973167 0.333333 0.583333 0.4
+O8 O 0.666667 0.639833 0.583333 0.4
+O9 O 0.360167 0.026833 0.583333 0.4
+O10 O 0.360167 0.333333 0.083333 0.4
+O11 O 0.666667 0.026833 0.083333 0.4
+O12 O 0.973167 0.639833 0.083333 0.4
+Al9 Al 0.333333 0.666667 0.018767 0.4
+Al10 Al 0.333333 0.666667 0.814567 0.4
+Al11 Al 0.333333 0.666667 0.314567 0.4
+Al12 Al 0.333333 0.666667 0.518767 0.4
+O13 O 0.639833 0.666667 0.916667 0.4
+O14 O 0.333333 0.973167 0.916667 0.4
+O15 O 0.026833 0.360167 0.916667 0.4
+O16 O 0.026833 0.666667 0.416667 0.4
+O17 O 0.333333 0.360167 0.416667 0.4
+O18 O 0.639833 0.973167 0.416667 0.4

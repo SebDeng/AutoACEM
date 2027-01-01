@@ -1,0 +1,57 @@
+{
+  "analytic_distorted_flyback_raster": {
+    "reason": "route 9: the two raster knobs \u2014 a scan distortion the estimator is not told about, and a flyback in the row period \u2014 which routes 1-8 all leave off",
+    "recorded": "2026-09-07",
+    "sha256": "8b350c0dd3f760b16696b529be4ff85ed3be8902bac4c528ae2c66cbecd2cf66"
+  },
+  "analytic_dosed_tilted_noisy": {
+    "reason": "STEM tilt foreshortened about the stage position (where the tilt axis crosses the beam), not about the stage's origin: routes 6 and 7 are the only tilted routes off the origin, and their fields move by stage*(1/cos - 1) = (+61, -129) pm and (+2, -14) pm; the nine others are unchanged",
+    "recorded": "2026-11-22",
+    "sha256": "ed2b77b1279496c4f8a732df69f536f16b93ece7f6d9b556633993e4c9222a51"
+  },
+  "analytic_mos2_after_a_stage_move": {
+    "reason": "the first five routes: the quiet middle of the twin, with no drift, noise, tilt or dose",
+    "recorded": "2026-09-05",
+    "sha256": "bf11d549db006e2e556c35473868dd2c08eb6336becb73a14166b82cb066c994"
+  },
+  "analytic_region_crop": {
+    "reason": "the first five routes: the quiet middle of the twin, with no drift, noise, tilt or dose",
+    "recorded": "2026-09-05",
+    "sha256": "4f1093cc9f98335cd46ebf717f97848d9d13410f644ab21b7fc6b508718f71aa"
+  },
+  "analytic_render_ideal": {
+    "reason": "the first five routes: the quiet middle of the twin, with no drift, noise, tilt or dose",
+    "recorded": "2026-09-05",
+    "sha256": "d7135f3287c481f250b7c55b322a23e0af456a93d84a31d6b583043ae665f945"
+  },
+  "analytic_three_detectors": {
+    "reason": "the first five routes: the quiet middle of the twin, with no drift, noise, tilt or dose",
+    "recorded": "2026-09-05",
+    "sha256": "b37835bdf13a640bf7d6b06452237c0d62ac20d98b2ca39a57389ee791c5b134"
+  },
+  "tem_lm_image": {
+    "reason": "TEM image physics (DESIGN \u00a73.29): two new routes, an LM image and a SAED pattern on the transfer grid",
+    "recorded": "2026-10-07",
+    "sha256": "7cb30125cc1c20587edf08d239fa1b6d0aa670699f7eaf99e52f5444db595802"
+  },
+  "tem_saed": {
+    "reason": "TEM image physics (DESIGN \u00a73.29): two new routes, an LM image and a SAED pattern on the transfer grid",
+    "recorded": "2026-10-07",
+    "sha256": "a6bc16b3f0b93ced3b38319fe33d38985ab8760541d9faf40ca59fa6bb1fdccc"
+  },
+  "wave_diffraction_4d_and_a_segment": {
+    "reason": "STEM tilt foreshortened about the stage position (where the tilt axis crosses the beam), not about the stage's origin: routes 6 and 7 are the only tilted routes off the origin, and their fields move by stage*(1/cos - 1) = (+61, -129) pm and (+2, -14) pm; the nine others are unchanged",
+    "recorded": "2026-11-22",
+    "sha256": "7c3d17f531e90bc94e5a973876bc5ae9301cfe85460e821cbfb8b4645bba09df"
+  },
+  "wave_haadf_frame": {
+    "reason": "the first five routes: the quiet middle of the twin, with no drift, noise, tilt or dose",
+    "recorded": "2026-09-05",
+    "sha256": "158a4e148e98feb06f258de51cc91425ed571b6a7c4bcaac8b7b6004f4f4d856"
+  },
+  "wave_tilted_disc": {
+    "reason": "The BF-S and DF-S rings in config.ACEM_DETECTORS move to the outer edges measured at D 140 mm (BF-S 0-9.81 mrad, DF-S 10.13-51.71 mrad) with stand-in splits at 5 and 18 mrad; these two routes read BF-S/Inner1 (0-10 to 0-5 mrad) and BF-S/Outer1 (10-25 to 5-9.81 mrad), the nine others are unchanged",
+    "recorded": "2026-10-15",
+    "sha256": "523bafc847e98b5efdf21a045040df54b01e713281f34cd805e87c3c0a053993"
+  }
+}

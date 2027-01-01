@@ -1,0 +1,167 @@
+# What a value sent to an S-CORR does at 60 kV and 21.4 mrad: see acem_spectra_ultra_300kv.response.toml for the
+# conventions. One entry per study, oldest first; `use` names the entry in use.
+
+use = "from-300kv-2026-11-07"
+
+[[entry]]
+id = "from-300kv-2026-11-07"
+date = "2026-11-11"
+source = "a copy of entry 2026-11-07 of acem_spectra_ultra_300kv.response: a first guess"
+note = """NOT MEASURED AT 60 kV. The 300 kV gains, turns and couplings, as a starting guess. Replace them by a study at 60 kV."""
+
+[entry.gain]
+A1 = 0.9857
+A2 = 1.25
+A3 = 0.9861
+A4 = 0.8496
+B2 = 1.233
+B4 = 0.3232
+C1 = 0.8294
+C3 = 1.106
+D4 = 0.6733
+S3 = 0.9006
+WD = 0.7721
+
+[entry.turn_deg]
+A1 = 3.7
+A2 = -4.3
+A3 = 0.3
+A4 = 2.4
+B2 = 1.5
+B4 = -5.2
+D4 = 0.7
+S3 = -1.2
+WD = 12.7
+
+[[entry.coupling]]
+from = "A4"
+to = "A3"
+matrix = [[0.0517, -0.006648], [0.01098, -0.03826]]
+z = 50.1
+
+[[entry.coupling]]
+from = "A4"
+to = "C1"
+matrix = [[-5.436e-06, -0.0004529]]
+z = 44.1
+
+[[entry.coupling]]
+from = "A4"
+to = "S3"
+matrix = [[-0.04399, -0.01027], [0.002903, 0.03974]]
+z = 29.7
+
+[[entry.coupling]]
+from = "A4"
+to = "A1"
+matrix = [[5.274e-05, 0.0002058], [-3.752e-05, -0.0001426]]
+z = 21.7
+
+[[entry.coupling]]
+from = "D4"
+to = "A2"
+matrix = [[0.009271, -0.006438], [0.007104, 0.005858]]
+z = 20.5
+
+[[entry.coupling]]
+from = "D4"
+to = "C1"
+matrix = [[-0.0005886, 0.0005056]]
+z = 17.2
+
+[[entry.coupling]]
+from = "A4"
+to = "A2"
+matrix = [[-0.0002978, 0.002384], [0.0002028, -0.001232]]
+z = 14.2
+
+[[entry.coupling]]
+from = "A4"
+to = "B2"
+matrix = [[-0.001349, 0.001753], [0.0009646, -0.0008979]]
+z = 13.4
+
+[[entry.coupling]]
+from = "D4"
+to = "C3"
+matrix = [[-0.06204, -0.3045]]
+z = 12.8
+
+[[entry.coupling]]
+from = "D4"
+to = "A1"
+matrix = [[0.0002502, 0.0003984], [-6.883e-05, 0.0003009]]
+z = 12.6
+
+[[entry.coupling]]
+from = "D4"
+to = "S3"
+matrix = [[-0.009981, 0.05779], [0.03549, -0.03072]]
+z = 11.7
+
+[[entry.coupling]]
+from = "B2"
+to = "B4"
+matrix = [[-41.9, 3.576], [-1.907, -41.89]]
+z = 10.5
+
+[[entry.coupling]]
+from = "D4"
+to = "B2"
+matrix = [[-0.0009924, 0.00352], [-0.002642, 0.000634]]
+z = 8.1
+
+[[entry.coupling]]
+from = "A3"
+to = "A1"
+matrix = [[-0.0008589, -0.0009725], [0.001346, -0.001493]]
+z = 7.6
+
+[[entry.coupling]]
+from = "C3"
+to = "C1"
+matrix = [[0.0006701]]
+z = 7.3
+
+[[entry.coupling]]
+from = "A2"
+to = "D4"
+matrix = [[7.576, -2.97], [-3.223, -8.406]]
+z = 6.2
+
+[[entry.coupling]]
+from = "B2"
+to = "C1"
+matrix = [[0.01079, 0.003609]]
+z = 5.5
+
+[[entry.coupling]]
+from = "A3"
+to = "A2"
+matrix = [[0.008108, -0.004996], [0.01125, 0.004757]]
+z = 5.4
+
+[[entry.coupling]]
+from = "B2"
+to = "A1"
+matrix = [[0.00144, 0.0005256], [-0.009561, -0.006241]]
+z = 5.1
+
+[[entry.coupling]]
+from = "A4"
+to = "B4"
+matrix = [[0.1055, 0.0001935], [0.0121, 0.1344]]
+z = 5.1
+
+[entry.recorded]
+A1 = { "anisotropy" = 1.159, "gain_by_kick" = { "5.0" = 0.9409, "15.0" = 0.9908 }, "out_gain" = 0.9875, "back_gain" = 0.9839, "pulses" = 8 }
+A2 = { "anisotropy" = 1.056, "gain_by_kick" = { "50.0" = 1.295, "150.0" = 1.245 }, "out_gain" = 1.248, "back_gain" = 1.252, "pulses" = 8 }
+A3 = { "anisotropy" = 1.069, "gain_by_kick" = { "1.0" = 0.9861 }, "out_gain" = 0.976, "back_gain" = 0.9962, "pulses" = 4 }
+A4 = { "anisotropy" = 1.012, "gain_by_kick" = { "20.0" = 0.8496 }, "out_gain" = 0.8478, "back_gain" = 0.8513, "pulses" = 4 }
+B2 = { "anisotropy" = 1.05, "gain_by_kick" = { "30.0" = 1.222, "100.0" = 1.234 }, "out_gain" = 1.231, "back_gain" = 1.235, "pulses" = 8 }
+B4 = { "anisotropy" = 1.276, "gain_by_kick" = { "5.0" = 0.3516, "15.0" = 0.3229 }, "out_gain" = 0.3528, "back_gain" = 0.2955, "pulses" = 8, "strong" = { "A1" = { "matrix" = [[-0.001152, 0.0006608], [0.0008563, 1.044e-05]], "z" = 96.1 }, "A2" = { "matrix" = [[0.001323, 0.002433], [-0.001628, 0.005114]], "z" = 38.9 }, "C3" = { "matrix" = [[0.0436, -0.0755]], "z" = 8.3 }, "C1" = { "matrix" = [[-0.0002962, 0.001119]], "z" = 86.1 }, "A3" = { "matrix" = [[-0.091, -0.0007152], [-0.02204, 0.07549]], "z" = 69.7 }, "B2" = { "matrix" = [[0.002538, -0.003349], [3.479e-06, 0.003393]], "z" = 20.2 }, "S3" = { "matrix" = [[0.07296, 0.01806], [0.01881, -0.06295]], "z" = 38.9 }, "C5" = { "matrix" = [[-5.251, 17.15]], "z" = 6.8 }, "WD" = { "matrix" = [[-12.88, -38.89], [18.98, 33.53]], "z" = 6 } } }
+C1 = { "anisotropy" = 1, "gain_by_kick" = { "5.0" = 0.9602, "15.0" = 0.8148 }, "out_gain" = 0.8398, "back_gain" = 0.8189, "pulses" = 4 }
+C3 = { "anisotropy" = 1, "gain_by_kick" = { "1.0" = 1.073, "2.0" = 1.114 }, "out_gain" = 0.9981, "back_gain" = 1.213, "pulses" = 4, "strong" = { "C5" = { "matrix" = [[-96.94]], "z" = 5.5 } } }
+D4 = { "anisotropy" = 1.469, "gain_by_kick" = { "6.0" = 0.6733 }, "out_gain" = 0.649, "back_gain" = 0.698, "pulses" = 4 }
+S3 = { "anisotropy" = 1.078, "gain_by_kick" = { "0.3" = 0.8254, "0.8" = 0.9112 }, "out_gain" = 0.9067, "back_gain" = 0.8946, "pulses" = 8, "strong" = { "A1" = { "matrix" = [[0.003012, -0.0003086], [0.0008781, -0.002796]], "z" = 13.6 }, "B2" = { "matrix" = [[0.03557, 0.007844], [0.0003981, -0.02158]], "z" = 11.6 } } }
+WD = { "anisotropy" = 1.362, "gain_by_kick" = { "1.0" = 0.7983, "3.0" = 0.7694 }, "out_gain" = 0.7749, "back_gain" = 0.7697, "pulses" = 8 }

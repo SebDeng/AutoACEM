@@ -1,0 +1,80 @@
+{
+ "203914_raw_a1b0": {
+  "alpha_deg": 1.01,
+  "beta_deg": 0.0,
+  "park": null,
+  "haadf": "in",
+  "seen_by_eye": "HAADF in: only the disc and a halo; no bands",
+  "raw_max": 65520.0,
+  "raw_median": 48.0
+ },
+ "204004_raw_a1b0_noHAADF": {
+  "alpha_deg": 1.01,
+  "beta_deg": 0.0,
+  "park": null,
+  "haadf": "out",
+  "seen_by_eye": "a clear [001] star up-right, about (+188, -320) px, ~9 deg",
+  "raw_max": 65520.0,
+  "raw_median": 496.0
+ },
+ "204116_raw_a2b0": {
+  "alpha_deg": 2.0,
+  "beta_deg": 0.0,
+  "park": null,
+  "haadf": "out",
+  "seen_by_eye": "the star moved about (+16, +38) px against 204004 (patch match)",
+  "raw_max": 65520.0,
+  "raw_median": 512.0
+ },
+ "204146_raw_a1b1": {
+  "alpha_deg": 1.01,
+  "beta_deg": 1.0,
+  "park": null,
+  "haadf": "out",
+  "seen_by_eye": "the star moved about (+21, -2) px, the disc (+7, +5) (patch match)",
+  "raw_max": 65520.0,
+  "raw_median": 544.0
+ },
+ "204813_raw_a4bm4_p0707": {
+  "alpha_deg": 4.0,
+  "beta_deg": -3.98,
+  "park": [
+   0.7,
+   0.7
+  ],
+  "haadf": "out",
+  "seen_by_eye": "the star about (+45, -150) px",
+  "raw_max": 65520.0,
+  "raw_median": 560.0
+ },
+ "205058_raw_a69bm64_p0707": {
+  "alpha_deg": 6.9,
+  "beta_deg": -6.4,
+  "park": [
+   0.7,
+   0.7
+  ],
+  "haadf": "out",
+  "seen_by_eye": "the star about on the disc",
+  "raw_max": 65520.0,
+  "raw_median": 1104.0
+ },
+ "213734_raw_mistilt_check": {
+  "alpha_deg": 6.9,
+  "beta_deg": -6.4,
+  "park": null,
+  "haadf": "out",
+  "seen_by_eye": "near the zone, uncertain",
+  "raw_max": 65520.0,
+  "raw_median": 432.0
+ },
+ "215043_check_a62": {
+  "alpha_deg": 6.21,
+  "beta_deg": -6.4,
+  "park": null,
+  "haadf": "out",
+  "seen_by_eye": "after alpha 6.90 -> 6.21: centred by eye",
+  "raw_max": 65520.0,
+  "raw_median": 432.0
+ }
+}

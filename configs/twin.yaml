@@ -1,0 +1,30 @@
+# Development site backed by the digital twin — no hardware required.
+# Real site configs (instrument IPs etc.) live in configs/local/, gitignored.
+name: dev-twin
+backend:
+  kind: twin
+  seed: 42
+  particle_count: 40
+  time_scale: 1.0  # realistic pacing: scan duration + recorded overheads (0 = instant)
+data:
+  root: outputs
+survey:
+  revision: dev-twin-survey-v1
+  stage_envelope:
+    center_x_m: 0.0
+    center_y_m: 0.0
+    radius_m: 9.90e-4
+  budget:
+    default_total_frames: 80
+    maximum_total_frames: 400
+  cost_models:
+    - name: twin-recorded-overhead
+      stop_s: 0.70
+      stage_speed_m_s: 8.25e-5
+      provenance: twin pacing plus measured manual-stage speed
+# The console's Claude panel (DESIGN §3.26) finds the `claude` CLI by itself
+# (PATH, then the installers' locations). Name it here only when that fails,
+# e.g. on a machine where the console starts from a double-clicked door:
+# claude:
+#   command: C:\Users\<you>\.local\bin\claude.exe
+#   args: ["--model", "opus"]

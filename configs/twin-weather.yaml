@@ -1,0 +1,28 @@
+# The column's weather (DESIGN §3.36): what moves on its own with time. The trial's world
+# (configs/twin-trial.yaml) carries these same values by default. This file lays them on any
+# other twin's backend; it is not a world of its own:
+#     autoacem trial --config configs/twin-trial.yaml rehearse --session <folder> \
+#         --weather configs/twin-weather.yaml
+# Its keys replace the backend's; `noise` is merged into the world's noise block.
+noise:
+  # The specimen's drift (DESIGN §3.36): ~0.2 um/min right after a move, ~25 nm/min a
+  # minute on, ~1-2 nm/min settled. A settle of 100 nm over 30 s gives 0.2 um/min at arrival
+  # and 27 nm/min a minute later. The settled velocity is 1.5 nm/min, in an arbitrary
+  # direction.
+  drift_velocity_m_per_s: [2.0e-11, -1.5e-11]
+  drift_settle_amplitude_m: 100.0e-9
+  drift_settle_time_s: 30.0
+  # The 0.2 um/min belongs to a move of 0.5 um; a shorter move is taken to ring in
+  # proportion (a Z step carries ~50 nm of y). The focus's creep scales the same way.
+  drift_settle_reach_m: 0.5e-6
+# The probe drifts with nothing written (DESIGN §3.36). On this twin A1 moves a median
+# 2.6 nm in 29 min and 1.0 nm in 11, and B2 a median 6.7 nm in an hour. The focus arrives
+# 6 nm over after a move and relaxes over 3 min (2 nm/min at first). The other terms drift
+# within the tableau's noise and are left still.
+weather:
+  probe_drift:
+    A1: {speed_m_per_s: 1.57e-12, turn_s: 1200.0}
+    B2: {speed_m_per_s: 2.0e-12, turn_s: 1800.0}
+    C1: {speed_m_per_s: 0.83e-12, turn_s: 1200.0}
+  focus_settle_m: 6.0e-9
+  focus_settle_time_s: 180.0

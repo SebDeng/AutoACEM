@@ -1,0 +1,108 @@
+# A corrected column after a reload of its alignment, as a simulator scenario. Values in metres, WD in
+# radians. The numbers are a representative reload and the path a tune takes from it: where the
+# terms start, what the first writes leave, and where the high orders end. It is not optics.
+
+[scenario]
+name = "a representative reload"
+fast_noise_ratio = 0.5
+probe_px = 20.0
+
+# Standing on the crystal after a good tune: the probe's low orders a little off, and enough A2 to
+# make the columns triangles. HAADF of [001] STO: Sr, Ti-O and O. The stigmator's and the objective's
+# scales are chosen to give a plausible fall of the score; what a stigmator unit does to A1 is not
+# measured. It renders the probe the coefficients imply, on a lattice, and says nothing about the
+# thickness, the channelling or the damage of a real crystal.
+[crystal]
+a_nm = 0.3905
+rotation_deg = 10.1
+motif = [[0.0, 0.0, 1.0], [0.5, 0.5, 0.62], [0.5, 0.0, 0.12], [0.0, 0.5, 0.12]]
+background = 0.35
+efficiency = 0.05
+# Chosen so that the triangle reads m = 3 of about 0.05, with a 60-70 pm limit, as real STO can.
+column_sigma_pm = 28.0
+# The calibration of 11 and 3 Mx differs by about 0.4 % (0.01 /nm in 2.56 /nm).
+stretch_per_ln_field = 0.003
+stig_m_per_unit = 1.6e-6
+focus_gain = 1.24
+drift_nm_per_frame = 0.01
+frame_overhead_s = 0.5
+# A write of A2 brings a little A1 with it.
+a2_to_a1 = [0.006, -0.004]
+
+[crystal.start]
+A1 = [0.9e-9, -0.5e-9]
+A2 = [-60e-9, 54e-9]
+B2 = [6e-9, -5e-9]
+C1 = [3.0e-9, 0.0]
+WD = [0.0, 0.0]
+
+# What the first Standard reads after a reload.
+[start]
+A1 = [18.350e-9, -2.233e-9]
+A2 = [164.933e-9, -32.249e-9]
+B2 = [-101.045e-9, -126.135e-9]
+C1 = [13.988e-9, 0.0]
+WD = [3.418e-3, 4.410e-3]
+C3 = [-3.744e-6, 0.0]
+S3 = [-0.184e-6, 0.166e-6]
+A3 = [-0.130e-6, 0.127e-6]
+D4 = [0.430e-6, 0.510e-6]
+B4 = [1.614e-6, 4.269e-6]
+A4 = [1.556e-6, 0.622e-6]
+
+# The first writes do not land as planned, and the residual repeats from one reload to the next. Low
+# terms: the second reading. High terms: the tuned state less the first reading, after the one half
+# step of C3 the first plan sends.
+[first_write_kick]
+A1 = [4.819e-9, -5.943e-9]
+A2 = [35.424e-9, 11.401e-9]
+B2 = [9.766e-9, 56.366e-9]
+C1 = [2.024e-9, 0.0]
+WD = [1.613e-3, 0.817e-3]
+C3 = [0.916e-6, 0.0]
+S3 = [-0.130e-6, -0.140e-6]
+A3 = [-0.066e-6, -0.138e-6]
+D4 = [-1.786e-6, 0.722e-6]
+B4 = [-2.679e-6, -6.303e-6]
+A4 = [-0.894e-6, -0.263e-6]
+
+# The high orders where a tune leaves them. A kept offset is measured here.
+[tuned]
+C3 = [-0.956e-6, 0.0]
+S3 = [-0.314e-6, 0.026e-6]
+A3 = [-0.196e-6, -0.011e-6]
+D4 = [-1.356e-6, 1.232e-6]
+B4 = [-1.065e-6, -2.034e-6]
+A4 = [0.662e-6, 0.359e-6]
+
+# Fast minus Standard against each high term, at the same state. A1 on conj(S3) is solid: 8.18 nm/um at
+# -1 deg. A2 on conj(D4) and B2 on B4 are weaker. C1 on C3 is about 2 nm/um. per_unit = [real, imag], metres per metre.
+[aliases.A1]
+source = "S3"
+per_unit = [8.179e-3, -0.143e-3]
+conjugate = true
+
+[aliases.A2]
+source = "D4"
+per_unit = [15.285e-3, -1.877e-3]
+conjugate = true
+
+[aliases.B2]
+source = "B4"
+per_unit = [5.167e-3, -0.361e-3]
+conjugate = false
+
+[aliases.C1]
+source = "C3"
+per_unit = [2.0e-3, 0.0]
+conjugate = false
+
+[fast_constant]
+WD = [0.1e-3, 0.03e-3]
+
+# A 0.5 s Standard takes about 102 s all told, a Fast about 45 s, a C1A1 about 19 s.
+[timing]
+standard_s = 102.0
+fast_s = 45.0
+c1a1_s = 19.0
+write_s = 3.0

@@ -1,0 +1,27 @@
+# Development site backed by the digital twin's Au-on-holey-carbon sample —
+# the realistic fine-tuning demo stage: at tens-of-nm fields of view the Au
+# particles show lattice fringes (d111/d200) that residual A1/B2 wash
+# anisotropically and stigmation visibly restores. No hardware required.
+name: dev-twin-au
+backend:
+  kind: twin
+  seed: 42
+  particle_count: 150
+  sample: au_holey
+  time_scale: 1.0  # realistic pacing: scan duration + recorded overheads (0 = instant)
+data:
+  root: outputs
+survey:
+  revision: dev-twin-au-survey-v1
+  stage_envelope:
+    center_x_m: 0.0
+    center_y_m: 0.0
+    radius_m: 9.90e-4
+  budget:
+    default_total_frames: 80
+    maximum_total_frames: 400
+  cost_models:
+    - name: twin-recorded-overhead
+      stop_s: 0.70
+      stage_speed_m_s: 8.25e-5
+      provenance: twin pacing plus measured manual-stage speed

@@ -1,0 +1,27 @@
+# One column's calibration: Thermo Spectra Ultra, CEOS probe corrector, EMPAD, 300 kV.
+# Copy it and measure your own: TOOL-CARD.md, "Calibrating a column".
+
+# The detector's axes against the corrector's. One comparison with the corrector's own
+# measurement of the same probe; B2 set it, and A1 and A2 then agreed in sign.
+turn_deg = 67.4
+
+# Change per value sent, and the turn it lands with: probetune's 300 kV response of 2026-11-07.
+[gain]
+A1 = 0.986
+B2 = 1.233
+A2 = 1.25
+C3 = 1.106
+
+[response_turn_deg]
+A1 = 3.7
+B2 = 1.5
+A2 = -4.3
+
+# No [offset]: none has been measured with this version. C3 has not been shown to agree with the
+# corrector's own measurement, so it has no max_step below and is never planned.
+
+# The size of one value, metres: probetune's caps.
+[max_step]
+A1 = 50e-9
+B2 = 150e-9
+A2 = 300e-9

@@ -1,0 +1,35 @@
+# The simulator's default: the Pt cap, the height 1.2 um below focus, the objective somewhere else.
+# The numbers were read offline from frames of one 300 kV column. It tests the tool's logic. It cannot say
+# what a column will do: see backends/sim.py.
+
+[scenario]
+objective_m = 120e-9
+# The stage reads 1.2 um below where focus is.
+z_m = 0.0
+z_focus_m = 1.2e-6
+field_m = 2.470439e-7
+# 30 mrad, from the vacuum disc. c and the stage's scale from 41 and 23.8 mrad of disc per displayed unit.
+alpha_rad = 0.030
+c = 1.37
+z_scale = 0.79
+intercept_m = -0.75e-9
+core_m = 1.2e-9
+# Seen: 0.8-1.0 um.
+backlash_m = 0.9e-6
+# At 160 kx and 2 us: mean 21 000 counts, noise 7.46e-4 contrast^2 per pixel.
+mean_counts = 21000.0
+noise_per_pixel = 7.46e-4
+# Far frames of the Pt read 0.29-0.53 in the fine band.
+low_k_floor_snr = 0.4
+# The Pt cap's in-focus spectrum at 160 kx, with its grain peak near 0.08-0.1 1/nm.
+psd_k_inv_nm = [0.0094, 0.0194, 0.0295, 0.0497, 0.0799, 0.1, 0.1504, 0.1993, 0.3001, 0.4498, 0.5994]
+psd_contrast2_nm2 = [0.0201, 0.0168, 0.0311, 0.0705, 0.127, 0.1156, 0.02346, 0.00668, 0.0015, 2.0e-4, 2.5e-5]
+frame_overhead_s = 0.3
+move_s = 2.0
+
+# The simulator can move nothing, so these are its own values, chosen to exercise the tool.
+# They say nothing about what a column may do.
+[policy]
+drive = "on"
+z_window_m = 3.5e-6
+max_run_dose_e_per_a2 = 2000.0

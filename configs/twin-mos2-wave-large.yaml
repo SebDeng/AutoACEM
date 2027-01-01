@@ -1,0 +1,94 @@
+# The wave-optical twin at a supercell BIG ENOUGH TO REGISTER AGAINST.
+#
+# Same physics and the same column as `configs/twin-mos2-wave.yaml`, and the
+# same 31.25 pm pixel over a 4 nm field. It exists because the shipped 8 x 5
+# cell repeats every 2.53 x 2.74 nm, so on that field EVERY landmark -- a
+# vacancy, a contamination patch, a burn's own film -- is drawn more than
+# once, over 100 % of the field measured, and no registration experiment
+# there is honest (DESIGN 3.17).
+#
+# WHAT 16 x 10 BUYS, MEASURED, AND WHAT IT DOES NOT. The cell is
+# 5.056 x 5.473 nm and a landmark appears once over 97.7 % of the 4 nm field.
+# Not all of it: this grain is seated at 46.44 degrees (a seeded draw), so a
+# supercell translation stops landing inside a 4 nm square only once the cell
+# edge reaches 4 nm / max(|cos|, |sin|) = 5.520 nm, and 5.056 nm is under it.
+# Four translations still land -- (+-1, 0) over 1.09 % of the field each and
+# (0, +-1) over 0.05 % -- as FOUR corner regions, one at each corner, where a
+# landmark is drawn twice: 0.514 x 0.336 nm on one diagonal and
+# 0.032 x 0.228 nm (one frame pixel wide) on the other. Seed 42 puts none of
+# the cell's eleven vacancy columns in one, and that clearance is a property
+# of THIS SEED rather than of the cell -- the seed draws the seating and the
+# vacancies together, and of seeds 0-39 seed 37 (seated at 42.25 degrees) puts
+# two of its nine drawn landmarks in a sliver. Change `seed` here and the
+# geometry test has to be re-run; it pins the seating, so it will say so.
+# `tests/test_drift_large_cell.py` measures all of this from this file.
+# The cell that WOULD be clean is 18 x 11, and it is not shipped: it builds in
+# ~38 s against 21.9 s, and its PRISM window at f = 8 is 7.11 A rather than
+# the 6.32 A that makes this cell the same approximation as the shipped one
+# (DESIGN 3.17).
+#
+# EVERY DIFFERENCE FROM `twin-mos2-wave.yaml`, so nobody has to diff them:
+#   name                    dev-twin-mos2-wave      -> dev-twin-mos2-wave-large
+#   supercell               [8, 5]                  -> [16, 10]
+#   smatrix_interpolation   4                       -> 8      (see THE BILL)
+#   vacancy_fraction        0.005                   -> 0.05   (the aperiodic
+#                           landmarks registration lives on: 0.5 % over a 4 nm
+#                           field is one or two vacancies, and DESIGN 3.17's
+#                           envelope was measured at 5 %)
+#   noise:                  five illustrative sources -> drift ONLY, at the
+#                           (+100, -50) pm/s the envelope was measured at;
+#                           scan noise, source blur and the detector response
+#                           are all explicitly zero here, because each is a
+#                           separate robustness experiment and they belong to
+#                           the estimator's future, not to its baseline
+#   sample_contamination    commented-out example   -> absent (uncomment the
+#                           block from the default config when you want it)
+#   clock, ht_v, aperture_rad, probe_current_a, camera_length_m, c3_m, c5_m,
+#   seed, physics, sample, time_scale, data.root: IDENTICAL.
+#
+# THE BILL, measured on a laptop. The S-matrix grows with the
+# cell area, so at the default `smatrix_interpolation: 4` this cell costs
+# 322.6 s to build -- five minutes before the first frame. At 8 it costs
+# 21.9 s, because f is the PRISM window divisor and 16 x 10 at f = 8 truncates
+# the exit wave to the same 6.32 A window as 8 x 5 at f = 4: the same physics
+# approximation, the same absolute HAADF bias, four times the cell. Frames
+# after the build are ~2 ms either way. Do not lower f here without budgeting
+# the five minutes.
+name: dev-twin-mos2-wave-large
+backend:
+  kind: twin
+  physics: wave
+  sample: mos2
+  seed: 42
+  supercell: [16, 10]      # 5.056 x 5.473 nm; one copy over 97.7 % of a 4 nm field
+  vacancy_fraction: 0.05   # the aperiodic landmarks registration lives on
+  ht_v: 80000.0
+  aperture_rad: 0.030
+  probe_current_a: 30.0e-12
+  c3_m: 0.0
+  c5_m: 0.0
+  camera_length_m: 0.140
+  smatrix_interpolation: 8  # see THE BILL above before changing this
+  # --- Illustrative ONLY, exactly as in twin-mos2-wave.yaml: none of these is
+  # a measurement. They are here so this twin is a drift fixture rather than a
+  # perfect one, and they are the settings
+  # DESIGN 3.17's envelope was measured at: a constant (+100, -50) pm/s and
+  # nothing else, so a drift estimator has exactly one thing to find.
+  clock:
+    acquire_overhead_s: 0.4    # illustrative: per-acquisition set-up
+    stage_settle_s: 0.3        # illustrative: settle after a stage move
+    optics_settle_s: 0.05      # illustrative: settle after an optics write
+  noise:
+    drift_velocity_m_per_s: [1.0e-10, -5.0e-11]   # illustrative
+    # Everything else off, deliberately: scan noise, source blur and a
+    # non-ideal detector all belong to the estimator's robustness work and
+    # each is a separate experiment. Add them one at a time.
+    drift_settle_amplitude_m: 0.0
+    scan_noise_rms_m: 0.0
+    source_fwhm_m: 0.0
+    detector_gain: 1.0
+    detector_offset_counts: 0.0
+    readout_noise_counts: 0.0
+  time_scale: 0.0
+data:
+  root: outputs

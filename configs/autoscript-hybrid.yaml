@@ -1,0 +1,14 @@
+# Hybrid backend: the AutoScript offline simulator made physically responsive
+# by injecting digital-twin frames behind the real vendor acquisition path
+# (service.offline.set_image). Requires the AutoScript server running locally;
+# localhost is not a site constant.
+# On a microscope's own computer, localhost is the real column: do not open this file there (docs/SAFETY.md).
+name: dev-autoscript-hybrid
+backend:
+  kind: autoscript-hybrid
+  host: localhost
+  seed: 42
+  particle_count: 40
+  time_scale: 1.0  # twin-physics pacing: scan duration + recorded overheads (0 = instant)
+data:
+  root: outputs

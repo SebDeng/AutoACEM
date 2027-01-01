@@ -1,0 +1,118 @@
+# The same column at 80 kV and 21.4 mrad. PROVISIONAL: the 300 kV profile with the ring slopes scaled by the
+# convergence angle, 21.4 / 30 mrad. A slope is the angle x a scale (the stage's ~0.79, the objective's 1.37), and
+# the scales are taken as unchanged at this voltage until a focus series measures them.
+# Lengths are in metres, along each stage's own axis: displayed objective, or Z read-back. The policy is off.
+
+[profile]
+name = "ACEM Spectra Ultra, 80 kV, 21.4 mrad, Pt cap (provisional)"
+source = "the 300 kV profile, scaled by the convergence angle"
+
+[frame]
+# The numbers below were read on frames of this size and dwell.
+size_px = 1024
+dwell_s = 6e-6   # at about 15 pA a 2 us frame holds almost no Pt texture
+detector = "HAADF"
+# Pixels at or over this are left out of the sharpness score.
+saturated_counts = 65000.0
+# Not a safety limit. A Pt cap in focus at 450 kx clips up to 5 % of a frame, which is fine. On a bright Pt edge
+# at 120 kx 45 % clipped, and a pair beside focus read 0.54 um wrong.
+max_saturated = 0.20
+keep = true
+
+# Z, 40 kx. The least checked stage: its numbers come from one area, and no frame in tests/data pins them. The
+# slope is the convergence angle x the ~0.79 um the stage moves per um it reads.
+[coarse]
+field_m = 2.779e-6
+step_m = 0.5e-6
+slope = 0.0170   # 0.0238 x 21.4 / 30
+intercept_m = -0.7e-9
+core_m = 1.0e-9
+span_m = 3.5e-6
+resolution_m = 5e-9
+band_m = [0.0, 0.3e9]
+texture_band_m = [0.06e9, 0.15e9]
+texture_threshold = 0.5
+texture_radius_m = 0.27e-6
+
+# Z, 120 kx. Slope as coarse. A start within +-0.7 um of focus reads within 0.2 um on unsaturated frames. Pt
+# within +-0.45 um of focus never read under 1.73 in this band, so a frame under the threshold is further off.
+[medium]
+field_m = 926.4e-9
+step_m = 0.4e-6
+slope = 0.0170   # 0.0238 x 21.4 / 30
+intercept_m = -0.7e-9
+core_m = 1.0e-9
+span_m = 2.5e-6
+resolution_m = 5e-9
+band_m = [0.0, 0.3e9]
+texture_band_m = [0.06e9, 0.15e9]
+texture_threshold = 1.5
+texture_radius_m = 0.3e-6
+
+# The objective, 160 kx. The slope is the convergence angle x 1.37, physical over displayed defocus. The span,
+# threshold and radius also hold for the uncorrected probe right after a reload of the corrector, whose
+# floor reads higher: with a threshold of 1.0 and a 50 nm radius the far tie stood at 120-170 nm above focus.
+[fine]
+field_m = 694.8e-9
+step_m = 120e-9   # the depth of field, lambda / alpha^2, is over 4 times the 300 kV one: 30 nm steps read flat
+slope = 0.0290   # 0.0407 x 21.4 / 30
+intercept_m = -0.75e-9
+core_m = 1.2e-9
+span_m = 1000e-9
+resolution_m = 1e-9
+band_m = [0.0, 0.6e9]
+texture_band_m = [0.15e9, 0.45e9]
+texture_threshold = 1.5
+texture_radius_m = 70e-9
+
+[z]
+# The stage's backlash is 0.8-1.0 um, so every Z move ends upward from below that.
+approach_m = 1.2e-6
+# The wait after a move, before a frame.
+settle_s = 1.5
+# 270 read-backs landed within 37 nm of their target. A worse landing means the move did not happen.
+landing_tolerance_m = 150e-9
+
+# On Pt the sweep after a pair is bracketed, with a contrast of at least 1.35. A featureless view reads 1.01-1.02.
+[sweep]
+field_m = 694.8e-9
+step_m = 120e-9   # the depth of field, lambda / alpha^2, is over 4 times the 300 kV one: 30 nm steps read flat
+half_steps = 2
+extra_frames = 3
+min_contrast = 1.2
+# At 300 kV, Pt within 30 nm of focus never read under 4.6 in this band at 160 kx; a featureless view 0.3.
+min_texture = 1.5   # Pt near focus reads about 2.0 at 6 us and 13 pA; away from it 0.3
+texture_band_m = [0.15e9, 0.45e9]
+# A second pair when the first landed off the texture, which is rare.
+max_pairs = 2
+
+# The grain peak at 120 kx is 0.28-0.5 um wide, and 250 nm steps find it to 42 nm. Its contrast is 2.2-6.8 on Pt
+# and 1.01 on a featureless view. Small steps hold only going one way, upward: a reversal loses them in the
+# backlash.
+[walk]
+field_m = 926.4e-9
+step_m = 0.25e-6
+min_contrast = 1.5
+
+[end]
+# 450 kx: the field probetune's tableaux are read at.
+field_m = 2.470439e-7
+
+[tolerance]
+objective_m = 5e-9
+field = 0.02
+
+[dose]
+# Screen current while unblanked. It changes with the gun: set it for the day.
+current_pa = 74.0
+
+[policy]
+drive = "off"
+# In displayed nm. Beyond it the height is wrong, and it is corrected by Z.
+objective_limit_m = 500e-9
+# A ceiling on one run's frames: 11 when the rings work; 54 for the longest run a +-3.5 um window allows.
+max_frames = 60
+# A site's to say, so left out on purpose. A column run is refused until a local policy states them:
+#   z_window_m              how far from its start Z may go.
+#   max_run_dose_e_per_a2   one run's dose budget on this specimen.
+#   host                    the AutoScript address.
