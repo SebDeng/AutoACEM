@@ -123,6 +123,16 @@ class RingSpectrum:
         return (index >= 2) & (self.k_inv_m >= lo) & (self.k_inv_m < hi)
 
 
+def ring_index(n: int) -> np.ndarray:
+    """The ring, in steps of ``1/n`` per pixel, that each FFT sample of an ``n`` px frame falls in.
+
+    Taken from whole numbers. ``floor(hypot(fx, fy) * n)`` put a sample whose radius is a whole number on
+    either side of a ring's edge, by the last bit of the platform's ``hypot``, unless ``n`` is a power of two.
+    """
+    k = np.rint(np.fft.fftfreq(n) * n)
+    return np.floor(np.sqrt(k[:, None] ** 2 + k[None, :] ** 2)).astype(int)
+
+
 def ring_spectrum(image: np.ndarray, pixel_m: float, *, noise_from: float = 0.8) -> RingSpectrum:
     """A square frame's :class:`RingSpectrum`. Normalised by its mean, so dose does not enter."""
     a = np.asarray(image, dtype=np.float64)
@@ -137,9 +147,7 @@ def ring_spectrum(image: np.ndarray, pixel_m: float, *, noise_from: float = 0.8)
     contrast = a / mean - 1.0
     window = np.outer(np.hanning(n), np.hanning(n))
     power = np.abs(np.fft.fft2((contrast - contrast.mean()) * window)) ** 2 / float((window**2).sum())
-    f = np.fft.fftfreq(n)
-    radius = np.hypot(f[:, None], f[None, :])
-    index = np.floor(radius * n).astype(int).ravel()
+    index = ring_index(n).ravel()
     keep = index < n // 2
     counts = np.bincount(index[keep], minlength=n // 2)
     sums = np.bincount(index[keep], weights=power.ravel()[keep], minlength=n // 2)

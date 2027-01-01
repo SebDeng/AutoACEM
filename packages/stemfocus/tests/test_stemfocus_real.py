@@ -20,6 +20,7 @@ from stemfocus.rulers import (
     RingSpectrum,
     pair_offset,
     peak_of,
+    ring_index,
     ring_spectrum,
     saturated_fraction,
     sharpness,
@@ -31,20 +32,10 @@ EXPECTED = json.loads((DATA / "expected.json").read_text(encoding="utf-8"))
 FRAMES = np.load(DATA / "frames.npz")
 SPECTRA = np.load(DATA / "spectra.npz")
 
-#: How far a 192 px crop's noise floor, and a pair's margin, may sit from their record. A radial bin is
-#: ``floor(hypot(fx, fy) * n)``, and where n is no power of two a pixel whose radius is a whole number lands
-#: on either side of a bin's edge by the last bit of the platform's ``hypot``. On these crops that is eight
-#: pixels, (36, 77) and its mirrors at radius 85: bin 85 with glibc, bin 84 where the record was made. They
-#: sit in the noise floor's bins, move the floor by up to 1.2e-4 of itself, and reach the margin (2.5e-4)
-#: and the texture through it. The bins of a 128 px crop are the same everywhere, and so are both radii and
-#: the offset.
-FLOOR_REL = 2e-4
-MARGIN_REL = 3e-4
-
-
-def _noise_rel(frame: np.ndarray) -> float:
-    n = frame.shape[0]
-    return 1e-12 if n & (n - 1) == 0 else FLOOR_REL
+#: How far a noise floor, a margin and a texture may sit from their record. What a 192 px crop reads was
+#: recorded again after version 0.1.0: until then its rings hung on the last bit of the platform's ``hypot``
+#: (``ring_index``). The 128 px crops keep their first record.
+REL = 1e-9
 
 
 def _stage(profile: Profile, name: str) -> PairStage:
@@ -70,7 +61,7 @@ def test_each_frame_reads_what_was_recorded(name: str) -> None:
     want = EXPECTED["frames"][name]
     frame = FRAMES[name]
     spectrum = ring_spectrum(frame, want["pixel_m"])
-    assert spectrum.noise == pytest.approx(want["crop"]["noise"], rel=_noise_rel(frame))
+    assert spectrum.noise == pytest.approx(want["crop"]["noise"], rel=REL)
     assert spectrum.power[:16] == pytest.approx(np.array(want["crop"]["power_first_16"]), rel=1e-10)
     assert saturated_fraction(frame) == pytest.approx(want["crop"]["saturated"], abs=1e-12)
     score = sharpness(frame)
@@ -93,11 +84,17 @@ def test_each_pair_reads_what_was_recorded(name: str, shipped: Profile) -> None:
     assert got.offset_m == pytest.approx(want["offset_m"], abs=1e-12)
     assert got.radius_a_m == pytest.approx(want["radius_a_m"], rel=1e-9)
     assert got.radius_b_m == pytest.approx(want["radius_b_m"], rel=1e-9)
-    assert got.margin == pytest.approx(want["margin"], rel=MARGIN_REL)
+    assert got.margin == pytest.approx(want["margin"], rel=REL)
     assert got.at_edge == want["at_edge"]
-    # Texture is the power over the floor, less one: so one more than it is what goes as the floor does.
-    assert 1.0 + got.texture_a == pytest.approx(1.0 + want["texture_a"], rel=FLOOR_REL)
-    assert 1.0 + got.texture_b == pytest.approx(1.0 + want["texture_b"], rel=FLOOR_REL)
+    assert got.texture_a == pytest.approx(want["texture_a"], rel=REL)
+    assert got.texture_b == pytest.approx(want["texture_b"], rel=REL)
+
+
+@pytest.mark.parametrize("n", [16, 128, 192, 250, 1024])
+def test_a_ring_is_the_whole_part_of_the_radius_at_every_size(n: int) -> None:
+    half = n // 2
+    want = [[math.isqrt(y * y + x * x) for x in range(half)] for y in range(half)]
+    assert np.array_equal(ring_index(n)[:half, :half], want)
 
 
 @pytest.mark.parametrize(
