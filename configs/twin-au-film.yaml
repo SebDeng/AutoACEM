@@ -1,0 +1,47 @@
+# Connected Au on carbon, assumed 10 nm thick (docs/GOLD-FILM-TWIN.md).
+# Physical probe / projected scattering, with hypothetical grain fringes.
+# The morphology and the detector counts are not calibrated.
+name: dev-twin-au-film
+backend:
+  kind: twin
+  sample: au_film
+  seed: 42
+  physics: analytic
+  projected_probe: physical
+  ht_v: 80000.0
+  aperture_rad: 0.0214
+  camera_length_m: 0.140
+  time_scale: 1.0
+  projected_signal_rate_per_s: 2.0e9  # relative signal -> counts; uncalibrated
+  gold_film:
+    # Geometry of the traced 600 nm reference, not the procedural polygon model.
+    # This is a finite 600 nm field; only a 50 nm numerical halo is reflected.
+    morphology: reference_a
+    reference_padding_m: 5.0e-8
+    nominal_thickness_m: 1.0e-8
+    feature_size_m: 5.5e-8
+    gap_width_m: 6.0e-9
+    # Effective boundary softness; not a measured atomic edge or probe width.
+    edge_width_m: 3.5e-9
+    channel_fraction: 0.68
+    grain_size_m: 1.2e-8
+    fringe_contrast: 0.35
+    fringed_fraction: 0.85
+    thickness_variation: 0.15
+  physical_probe:
+    tail_radii: 12.0
+    sampling_factor: 1.0
+    max_grid_px: 2049
+    specimen_supersampling: 2
+    max_canvas_pixels: 16000000
+  noise:
+    # An assumed source size, taken as a Gaussian FWHM.
+    source_fwhm_m: 6.41e-11
+  illumination:
+    # An assumed sigma, Cc times the relative energy spread.
+    # The physical projected path averages this ensemble as well.
+    defocus_spread_m: 3.4e-9
+    points: 7
+    provisional: true
+data:
+  root: outputs

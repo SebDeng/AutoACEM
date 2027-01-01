@@ -1,0 +1,128 @@
+[project]
+name = "autoacem"
+version = "0.1.0"
+description = "Automation platform for aberration-corrected STEM, with a digital twin to test on"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sebastian Deng" }]
+dependencies = [
+    "autoacem-optics==0.1.0",
+    "autoacem-scene==0.1.0",
+    "probetune==0.1.0",
+    "stemfocus==0.1.0",
+    "stemnav==0.1.0",
+    "zonewalk==0.1.0",
+    "pydantic>=2",
+    "numpy>=1.26",
+    "h5py>=3.10",
+    "pyyaml>=6",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pywebview>=5.1",
+    "pyside6>=6.7",
+    "pyqtgraph>=0.13",
+    # ConPTY for the console's Claude panel on Windows (DESIGN §3.26); POSIX
+    # uses the stdlib pty.
+    "pywinpty>=2.0; sys_platform == 'win32'",
+    "asyncssh>=2.14",
+]
+
+[project.scripts]
+autoacem = "autoacem.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "httpx>=0.27",
+    "pytest-qt>=4.4",
+    "autoacem[tools]",
+]
+# Standalone tools that read files and never touch a column; nothing in autoacem imports them.
+tools = [
+    "empadtune==0.1.0",
+    "empadcal==0.1.0",
+    "empadmap==0.1.0",
+    "ptychocheck==0.1.0",
+    "saedread==0.1.0",
+    "stemfind==0.1.0",
+    "tiltrecon==0.1.0",
+]
+# abTEM is GPL and is a validation oracle only: it is imported nowhere but
+# packages/optics/tests/validation, and never at runtime. The package itself
+# stays MIT.
+validation = [
+    "autoacem-optics[oracle]==0.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autoacem"]
+
+[tool.ruff]
+line-length = 100
+src = [
+    "src",
+    "tests",
+    "packages/optics/src",
+    "packages/optics/tests",
+    "packages/probetune/src",
+    "packages/probetune/tests",
+    "packages/stemfocus/src",
+    "packages/stemfocus/tests",
+    "packages/stemnav/src",
+    "packages/stemnav/tests",
+    "packages/zonewalk/src",
+    "packages/zonewalk/tests",
+    "packages/empadtune/src",
+    "packages/empadtune/tests",
+    "packages/empadcal/src",
+    "packages/empadcal/tests",
+    "packages/empadmap/src",
+    "packages/empadmap/tests",
+    "packages/ptychocheck/src",
+    "packages/ptychocheck/tests",
+    "packages/saedread/src",
+    "packages/saedread/tests",
+    "packages/stemfind/src",
+    "packages/stemfind/tests",
+    "packages/tiltrecon/src",
+    "packages/tiltrecon/tests",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["autoacem"]
+
+[tool.ruff.lint.per-file-ignores]
+# The compute worker runs on a cluster's system python3, which may be 3.9:
+# no 3.10+ syntax or aliases, and its shebang is for the node, not for us.
+"src/autoacem/compute/worker.py" = ["UP", "EXE001"]
+
+[tool.uv.workspace]
+members = ["packages/optics", "packages/scene", "packages/probetune", "packages/stemfocus", "packages/stemnav", "packages/zonewalk", "packages/empadtune", "packages/empadcal", "packages/empadmap", "packages/ptychocheck", "packages/saedread", "packages/stemfind", "packages/tiltrecon"]
+
+[tool.uv.sources]
+autoacem-optics = { workspace = true }
+autoacem-scene = { workspace = true }
+probetune = { workspace = true }
+stemfocus = { workspace = true }
+stemnav = { workspace = true }
+zonewalk = { workspace = true }
+empadtune = { workspace = true }
+empadcal = { workspace = true }
+empadmap = { workspace = true }
+ptychocheck = { workspace = true }
+saedread = { workspace = true }
+stemfind = { workspace = true }
+tiltrecon = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    # Wave-optical renders and recipes run end to end on the twin: minutes, not seconds.
+    "slow: builds something expensive; deselect with -m 'not slow'",
+]

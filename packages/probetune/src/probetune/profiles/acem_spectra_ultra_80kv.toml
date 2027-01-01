@@ -1,0 +1,148 @@
+# The same column at 80 kV and 21.4 mrad. PROVISIONAL: only [probe], [dose] and [response] differ from the 300 kV
+# profile. Noise, caps, targets and planner rules are the 300 kV values until they are measured at 80 kV.
+# Values in metres, WD in radians, unless a key says otherwise. The policy below is off.
+
+[profile]
+name = "ACEM Spectra Ultra, 80 kV, 21.4 mrad (provisional)"
+source = "the 300 kV profile, with this voltage's probe and current"
+
+[probe]
+alpha_mrad = 21.4
+kv = 80.0
+# The source size and the chromatic blur of the D50 model, at this voltage and aperture. The source is for 40 pA and
+# goes as the square root of the current: keep one value, so that a goal and the D50s stay on one scale.
+source_pm = 64.1
+chromatic_pm = 36.5
+
+[tableau]
+angle_mrad = 40.0   # a smaller tilt leaves the high orders less certain
+# 450 kx. The fit is the probe's only at this field: at 5.56 um a tableau reads micrometres of A2 and B2 that are
+# not there.
+field_m = 2.470439e-7
+field_tolerance = 0.05
+probe_px = [15.0, 25.0]
+reference_exposure_s = 0.7
+
+# One Standard tableau's noise per component at 0.7 s, from six repeats with nothing written between them.
+# Fewer exposures, more noise, by sqrt(0.7 s / exposure).
+[noise_m]
+A1 = 0.43e-9
+A2 = 9e-9
+B2 = 7.5e-9
+C1 = 0.6e-9
+C3 = 0.27e-6
+S3 = 33e-9
+A3 = 80e-9
+D4 = 0.6e-6
+B4 = 1.4e-6
+A4 = 1.5e-6
+WD = 0.29e-3
+
+# What a write does (each term's gain, its turn, what it moves in other terms) is measured again from time to time:
+# it lives in the response file beside this one, one entry per study, and that file names the entry in use.
+[response]
+file = "acem_spectra_ultra_80kv.response"
+
+[planner]
+candidates = ["A2", "B2", "A1", "C3", "S3", "A3", "D4", "B4", "A4"]
+# High orders go by half steps: one reading of them is noisy.
+half_step = ["C3", "S3", "A3", "D4", "B4", "A4"]
+half_step_fraction = 0.5
+# A write of S3 kicks A1. B4 moves 0.32 of a write and takes A1 (as B4 squared, 30 nm at 15 um), C1, C3, S3 and A3
+# with it. So a tune writes neither, and stops for a person when these terms alone hold the D50 over its goal.
+never_write = ["S3", "B4"]
+# A C3 write worth 4 pm moved A1 by 2 nm and A2 by 34 nm: a small gain does not pay for the kick.
+high_min_gain_pm = 5.0
+min_gain_pm = 1.5
+noise_floor_sigmas = 2.0
+fast_terms = ["C1", "A1", "A2", "B2", "WD"]
+quick_allowed = ["A2", "B2", "A1"]
+
+[dose]
+# Screen current while unblanked. It changes with the gun: set it for the day.
+current_pa = 15.0
+standard_images = 37
+fast_images = 15
+c1a1_images = 3
+c1a1_exposure_s = 0.7
+
+# What the tables mark as out of its limit. They bound nothing: the D50 decides what is written.
+[targets_m]
+A1 = 5e-9
+B2 = 50e-9
+A2 = 100e-9
+C3 = 2e-6
+A3 = 1e-6
+S3 = 0.7e-6
+A4 = 10e-6
+B4 = 10e-6
+D4 = 4e-6
+
+# The fine tune on the crystal. The numbers were set on SrTiO3 [001].
+[fine]
+# 11117 kx, 8 frames at 1 us: enough to read the columns' shape, and 8 x 48,000 e/A^2 at 74 pA.
+shape_field_m = 1.0e-8
+shape_frames = 8
+shape_dwell_s = 1e-6
+# 3 Mx, one frame at 4 us.
+score_field_m = 3.706e-8
+score_dwell_s = 4e-6
+size_px = 1024
+# Large enough to show against the drift, small enough for a nearly linear response.
+a2_kick_m = 40e-9
+# Round columns read under this; an A2 of 80 nm read about 0.05.
+min_shape = 0.02
+# A shape of the probe reads 0.98 to 1.00 across the field; a local one about 0.6.
+min_coherence = 0.9
+min_effect_ratio = 2.0
+# A well-focused SrTiO3 reads 3.4 to 5.2.
+min_score = 1.5
+# The same state reads within 0.07 of itself, and a good A2 write costs about 0.05. A large A2 can read
+# round because its three-fold part has gone to tails outside the window: then the score falls.
+max_score_drop = 0.2
+# m = 3 can show best a few nm off focus, 0.5 under the best score. Further out a fit is unreliable.
+focus_score_span = 0.6
+# One step of either costs the score about 0.5 near its top.
+stig_step = 0.001
+focus_step_m = 4e-9
+rounds = 2
+# For SrTiO3. About 3e6 e/A^2 at 11 Mx already marks the centre of the field: use a fresh field for each run.
+dose_budget_e_per_a2 = 5e6
+bins = 64
+
+[policy]
+measure = "off"
+writes = "off"
+semantics = "unknown"
+# Off, as the rest of this policy is: a site's local file turns it on. The limits are chosen, not measured
+# margins. The stigmator is in vendor units and reads (0, 0) after a reload; each knob moves in one call.
+knobs = "off"
+max_stig = 0.006
+max_focus_m = 500e-9
+
+# Caps per call, and below on the sum of what is outstanding. Start lower on a column you do not know.
+[policy.max_step_m]
+C1 = 60e-9
+A1 = 50e-9
+B2 = 150e-9
+A2 = 300e-9
+WD = 5e-3
+C3 = 6e-6
+A3 = 3e-6
+S3 = 2e-6
+A4 = 30e-6
+D4 = 12e-6
+B4 = 30e-6
+
+[policy.max_total_m]
+C1 = 200e-9
+A1 = 150e-9
+B2 = 450e-9
+A2 = 900e-9
+WD = 15e-3
+C3 = 18e-6
+A3 = 9e-6
+S3 = 6e-6
+A4 = 90e-6
+D4 = 36e-6
+B4 = 90e-6

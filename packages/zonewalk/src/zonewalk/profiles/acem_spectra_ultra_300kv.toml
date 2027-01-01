@@ -1,0 +1,137 @@
+# The ACEM Spectra Ultra, 300 kV, 30 mrad, Velox SmartCam at camera length 140 mm.
+#
+# Every number carries its reason. "Measured" is measured on one 300 kV probe-corrected column, on bent STO lamellae,
+# and says what ran there, not what is safe in general. "This tool's" marks a choice made here.
+# For another column, copy this file, change what differs, and pass it with --profile.
+
+[profile]
+name = "ACEM Spectra Ultra, 300 kV, 30 mrad, SmartCam at 140 mm"
+source = "measured on one column, on bent STO lamellae"
+
+[camera]
+alpha_mrad = 30.0        # the disc's radius: 61 px at 0.49 mrad/px is the 30 mrad probe
+alpha_tolerance = 0.2    # disc radii over 192 frames read 56 to 63 px, 27.6 to 31 mrad; wider is the wrong setup
+fan_min = 0.7            # measured: fan 0.9 at the pole, 0.3 to 0.5 elsewhere
+on_zone_s90 = 0.7        # all 22 of the 205 frames at or over it were on the star, none showed a pole (tests)
+bands_min = 0.06         # half the lowest of 205 crystal frames (0.1135); no vacuum frame was kept: see [open]
+
+[look]
+settle_s = 3.0           # this tool's; 2.0 and 2.5 s have worked too
+open_s = 4.0             # the beam's time open per look: about 4 s a step; booked as measured
+max_open_s = 15.0        # this tool's own watchdog on a hung camera read, not a limit of the column
+footprint_nm = 2.0       # the parked probe's burn: a dark dot about 2 nm across
+
+[walk]
+field_nm = 5560.0        # the field the numbers below were measured in
+field_tolerance = 0.05   # this tool's: a park in another field is another distance
+test_step_nm = 150.0     # as measured walks ran
+fraction = 0.6           # as measured walks ran: damped, since the bend map is not linear
+max_step_nm = 250.0      # as measured walks ran
+reach_nm = 1500.0        # this tool's; a measured walk travelled ~0.8 um
+tol_mrad = 3.0           # as measured walks ran; a pole this close only ends the steps, see zone.py
+near_mrad = 15.0         # out of steps this close, it still scans: frames near the patch read poles up to 14 mrad
+rounds = 10              # a measured walk arrived in 9
+park_margin = 0.03       # this tool's: no park outside 0.03 to 0.97 of the field
+
+[scan]
+step_nm = 50.0           # 40, 100 and 125 nm have worked. The patch is ~120 nm across
+passes = 3               # this tool's: 3 x 3 cells, then the best cell's unseen neighbours
+
+[frame]
+px = 1024                # 5.4 nm a pixel at 5.56 um
+dwell_s = 1.0e-6         # 1.05 s a frame, ~0.15 e/A^2 at 74 pA over 5.56 um
+min_quality = 8.0        # below it a frame does not register; right ones read 40 to 162
+min_structure = 0.3      # measured: 0.97 on a specimen, 0.06 with the valves closed
+
+[centre]
+tol_nm = 30.0            # measured runs ended 16 to 30 nm off
+rounds = 6               # measured runs took 1 to 5
+settle_s = 2.0           # enough for 5.56 um frames; imaging at high magnification needs longer
+max_move_um = 5.0        # this tool's guard, not a limit of the stage: see [open]
+verify_offset_nm = 40.0  # the check look lands this far from the target: a neighbour, not the place to be imaged
+verify_s90 = 0.45        # measured: 0.49 to 0.75 within 40 nm of a good spot; at most 0.41 on a 7 x 7 grid off the patch
+# Image nm per stage nm: rows frame x, y, columns stage x, y. From 1 um moves at alpha -3.2, beta
+# -1.9. The columns are 0.58 and 0.88, not 1, for backlash: the first long move overshoots, and the frames correct it.
+stage_map = [[-0.555193136501647, 0.23849701485064068], [-0.1549025968594413, -0.8424995013330043]]
+
+[limits]
+# Alpha's bound is the holder's rating, and it is enforced whatever the column reads: the column reads the goniometer's
+# range (+-80.1), which is wider than the holder may go. Put your own holder's rating here. Beta and the stage's travel
+# are what the column reads (stage.get_axis_limits), and the tool adds no narrower bound of its own.
+alpha_deg = 35.0         # the holder's rating
+
+# The raw FluCam look.
+[flucam]
+exposure_s = 1.0         # a much shorter look reads a median of 0, because the camera clips low counts to nothing (TOOL-CARD)
+px_per_deg = 41.0        # measured: alpha +1 deg moved the star (16, 38) px by patch match; pole.py reads (13, 36)
+min_bands = 3            # this tool's: two lines always meet. Real looks read 4 to 7, HAADF in 0 (tests)
+min_support = 0.25       # this tool's: real looks read 0.30 to 0.43; a round edge 0.18 (tests)
+haadf_settle_s = 1.0     # this tool's; the read-back already shows the move straight after the call
+haadf_wait_s = 15.0      # this tool's watchdog on the detector's read-back, not a limit of the column
+
+[tilt]
+tol_deg = 0.2            # this tool's: about 8 px at 41 px/deg
+test_step_deg = 1.0      # this tool's: +1 deg alpha, then +1 deg beta
+map_alpha_px_per_deg = [16.0, 38.0]  # measured: alpha +1 deg moved the star (16, 38) px, by patch match
+map_beta_px_per_deg = [37.0, -18.0]  # measured (14, -7) after a beta reversal: its direction, at alpha's length
+map_misbehave = 0.6      # this tool's: a first step landing this share of its move off the prediction re-measures
+max_step_deg = 3.0       # a step, not a bound. Beta moves the field ~0.85 um/deg, and it must still register in a 5.56 um frame
+fraction = 1.0           # this tool's: the map is corrected after every step (Broyden), so a step aims at the zone
+rounds = 30              # this tool's: room for the whole of alpha's range at 3 deg a step
+settle_s = 3.0           # this tool's; centre.settle_s is 2 s for an x, y move
+readback_deg = 0.1       # this tool's: 1 deg of alpha moves beta's read-back 0.04 deg
+map_max_age_h = 12.0     # this tool's: about a day's work
+map_reuse_um = 20.0      # this tool's: the map is the holder's and the camera's more than the place's
+map_ratio = 4.0          # this tool's: after a reversal a measured beta column read 15.6 px/deg, 0.38 of px_per_deg
+map_min_angle_deg = 20.0 # this tool's: measured alpha and beta columns were 94 deg apart
+beta_axis_x_um = 21.0    # a least-squares fit to 12 Z scans at x -251 and +38 um; worst miss 1.8 um, where a fixed 5 um/deg missed by 10.9 um. Signed
+z_min_height_um = 0.25   # this tool's: what beta steps may leave unscanned, summed. Was 0.1 deg of beta, which is
+                         # 0.47 um for a lamella 272 um from the axis and 1.06 um at 606 um (AutoACEM
+                         # DESIGN §3.35); a Z move under 0.3 um does not land, so small ones are summed
+z_scan_half_um = 3.0     # this tool's: the scans found the height within 1.8 um of the axis's prediction
+z_scan_step_um = 1.5     # this tool's: 5 frames, the peak by a parabola. Z for the looks and frames, not for imaging
+z_scan_extend = 10       # Z goes where the height is. Up to 20 more frames, 30 um, past an end
+z_backlash_um = 1.5      # this tool's: approach from 1.5 um below; Z backlash is 0.8 to 1 um
+z_peak_min = 1.25        # this tool's: the sharpest frame against the least; 3 um off cost the simulator's frames 45 %
+z_settle_s = 2.0         # this tool's
+register_tol_nm = 500.0  # this tool's: the stage brings the field within this, the park the rest (the bend ~1 deg/um)
+register_rounds = 4      # this tool's; centre takes 1 to 5
+look_spacing_nm = 10.0   # twice dose.same_place_nm: each look on a fresh spot
+
+[velox]
+window = "Acquisition - Velox"   # the window's title
+width_px = 1936                  # the layout below holds at this width
+panel = [0.398, 0.785, 0.232, 0.868]   # panel B, x0 x1 y0 y1, fractions of the window
+bar_inv_nm = 20.0                # the panel's scale bar
+lambda_nm = 1.9687e-3            # electron wavelength at 300 kV
+
+[dose]
+same_place_nm = 5.0      # a burn's 2 nm and the drift between looks; this tool's. After a centring, nearest_look_nm can be 30 nm out
+same_stage_um = 0.5      # backlash is 200 to 400 nm; further than this, the ledger's dose is elsewhere
+same_tilt_deg = 0.05     # an alpha of 1 deg moves beta's read-back 0.04 deg
+
+[policy]
+looks = "off"            # shipped off. A local policy file turns on what a site allows
+parks = "off"
+stage_moves = "off"
+tilts = "off"            # the tilt to the zone: stage tilt and Z. Off until a local policy turns it on
+camera = "smartcam"      # what `look` reads: smartcam (Velox's panel) or flucam (raw). `tilt` always reads the FluCam
+
+# What nobody has said. An unknown limit means stop and ask, so each of these stays open until a local policy file
+# names it in `confirmed`, and the column refuses until then. The answer goes in that file's comment. An item whose
+# name begins stage_ is asked only of a command that moves the stage, tilt_ only of one that tilts, and flucam_ only
+# of one that looks through the FluCam.
+[open]
+smartcam_under_parked_disc = "How long may SmartCam sit under a parked probe's disc at 140 mm, and at what current? Ask the vendor or the site: this tool does not know the burn limits of the screen and the FluCam."
+parked_burn_on_the_specimen = "A parked look burns its spot (about 2 nm across on STO). Is that acceptable on this specimen, whatever budget a run is given?"
+plain_disc_threshold = "bands_min rests on crystal frames only: no vacuum frame was kept. Walk the probe into vacuum once and read it, or a plain disc may read as a star."
+park_range = "Parks are allowed to 3 % of the field's edge; 12 % has been tried. Velox may keep its own marker further in. Which holds for an AutoScript park?"
+stage_move_cap = "5 um a move, by relative moves: this tool's guard. Is that right for this stage, or do moves this long need another kind of move?"
+stage_small_steps = "Steps below 0.3 um can be lost. Moves of 0.05 to 0.13 um went about 40 % of the way on the column measured. May centring use them?"
+stage_first_run_watched = "Who watches the first stage moves? AutoScript cannot stop a stage move in progress."
+flucam_under_parked_probe = "A FluCam look parks the whole probe on one spot for the exposure plus the camera's overhead, several seconds in all, and the disc sits on the screen meanwhile. This tool does not know the burn limits of the screen and the FluCam. May the tool look this way, and how often?"
+flucam_haadf_retract_insert = "Each FluCam look retracts the HAADF detector and inserts it again through AutoScript, and trusts its insertion_state read-back: two detector moves a look, about 24 a tilt run. Is that wear acceptable, and is the read-back the right check that it is back in?"
+flucam_screen_in = "A FluCam look needs the main screen inserted; the tool reads detectors.screen.position and refuses otherwise, but it never inserts or retracts the screen itself. Is the screen in during STEM work at this site, and may it stay in?"
+tilt_lateral_shift = "Beta moves the field sideways (about 0.85 um/deg, measured in TEM; Z moves shift Y too). The tool brings the field back by x, y stage moves, registered against a frame taken before the first tilt. Unmeasured in STEM. Is that acceptable, and is the window's edge in the 5.56 um field enough to register on?"
+tilt_map_from_one_column = "41 px per degree, the place of beta's axis, and the test steps' sizes come from one column, one holder and two lamellae. The map is measured again by two 1 deg test tilts unless a fresh one is stored for the place. Confirm that the camera length is 140 mm, and that the numbers hold for your column and holder."
+tilt_first_run_watched = "Who watches the first tilts? A stage tilt, like a stage move, cannot be stopped once sent."

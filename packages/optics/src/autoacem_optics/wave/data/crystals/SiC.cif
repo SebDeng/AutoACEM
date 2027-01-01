@@ -1,0 +1,32 @@
+# Silicon carbide, 4H polytype (P6_3mc, No. 186).
+# a = 3.073 A, c = 10.053 A (en.wikipedia.org/wiki/Silicon_carbide); ideal tetrahedral
+# positions (Si at z 0 and 1/4 on 2a/2b, C 3/16 above each). B: ASSUMED 0.3 A^2.
+# Every atom of the cell is listed (from autoacem_scene.crystals), so the
+# identity is the only operation needed.
+data_SiC
+_chemical_formula_sum 'Si C'
+_space_group_name_H-M_alt 'P 1'
+_cell_length_a 3.073
+_cell_length_b 3.073
+_cell_length_c 10.053
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+loop_
+_space_group_symop_operation_xyz
+'x, y, z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+Si1 Si 0.000000 0.000000 0.000000 0.3
+Si2 Si 0.000000 0.000000 0.500000 0.3
+Si3 Si 0.333333 0.666667 0.250000 0.3
+Si4 Si 0.666667 0.333333 0.750000 0.3
+C1 C 0.000000 0.000000 0.187500 0.3
+C2 C 0.000000 0.000000 0.687500 0.3
+C3 C 0.333333 0.666667 0.437500 0.3
+C4 C 0.666667 0.333333 0.937500 0.3

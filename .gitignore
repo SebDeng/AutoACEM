@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.uv/
+
+# Tooling
+# The Claude Code settings and the git guard they run are tracked (CLAUDE.md,
+# Collaboration). Worktrees and personal settings.local.json stay out.
+/.claude/*
+!/.claude/settings.json
+!/.claude/hooks/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Data and outputs: acquisition data is never committed
+outputs/
+*.emd
+*.h5
+*.mrc
+*.tiff
+*.tif
+
+# Site-specific configuration (real instrument IPs, credentials)
+configs/local/
+*.local.yaml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local linked worktrees
+.worktrees/
+
+# API keys
+.env.local
+
+# Written by the tool that builds this copy.
+.export-source

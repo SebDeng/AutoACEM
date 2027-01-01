@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoACEM</title>
+<style>
+  :root {
+    --ground: #eceff1;
+    --panel: #ffffff;
+    --panel-2: #f6f8f9;
+    --line: #d6dde1;
+    --line-strong: #b9c4ca;
+    --text: #24313a;
+    --dim: #61727e;
+    --accent: #1f6fb2;
+    --accent-weak: #e3eef7;
+    --ok: #1e8a4a;
+    --busy: #b57614;
+    --bad: #c23f33;
+    --port: #ffffff;       /* micrograph viewport follows the theme (white in light) */
+    --port-text: #5d6f7b;
+    --shadow: 0 1px 2px rgba(30, 42, 50, .06);
+    --radius: 6px;
+  }
+  [data-theme="dark"] {
+    --ground: #171c1f;
+    --panel: #1f2529;
+    --panel-2: #262d31;
+    --line: #333c41;
+    --line-strong: #46535a;
+    --text: #d8dee1;
+    --dim: #8b9aa2;
+    --accent: #4d9bd6;
+    --accent-weak: #223543;
+    --ok: #3fae6d;
+    --busy: #cf963a;
+    --bad: #d9695e;
+    --port: #101416;
+    --port-text: #7d8a90;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* ---- app bar --------------------------------------------------------- */
+  header.appbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .5rem 1.25rem;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .wordmark { font-weight: 650; font-size: 1.05rem; letter-spacing: .01em; }
+  .instrument-id {
+    color: var(--dim);
+    font-size: .85rem;
+    border-left: 1px solid var(--line);
+    padding-left: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .appbar .spacer { flex: 1; }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .status .dot {
+    width: .625rem; height: .625rem;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+  .status[data-state="busy"] .dot { background: var(--busy); animation: pulse 1.4s ease-in-out infinite; }
+  .status[data-state="fault"] .dot { background: var(--bad); }
+  .status[data-state="offline"] .dot { background: var(--line-strong); }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .status .dot { animation: none !important; } }
+
+  /* settings menu */
+  .settings { position: relative; }
+  .gear-btn {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    padding: .3rem .5rem;
+    cursor: pointer;
+    color: var(--dim);
+  }
+  .gear-btn:hover { border-color: var(--line); color: var(--text); }
+  .menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + .4rem);
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 20px rgba(20, 30, 40, .18);
+    padding: .75rem .9rem;
+    min-width: 13rem;
+    display: none;
+  }
+  .menu.open { display: block; }
+  .menu h3 { margin: 0 0 .4rem; font-size: .8rem; color: var(--dim); font-weight: 600; }
+  .menu label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .25rem 0;
+    cursor: pointer;
+    font-size: .9rem;
+  }
+
+  /* ---- layout ---------------------------------------------------------- */
+  main.workspace {
+    display: grid;
+    grid-template-columns: minmax(15rem, 19rem) minmax(24rem, 1fr) minmax(17rem, 22rem);
+    gap: .9rem;
+    padding: .9rem 1.25rem 2rem;
+    max-width: 110rem;
+    margin: 0 auto;
+  }
+  @media (max-width: 75rem) {
+    main.workspace { grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); }
+    .col-log { grid-column: 1 / -1; }
+  }
+  @media (max-width: 50rem) {
+    main.workspace { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: .9rem 1rem;
+    min-width: 0;
+  }
+  .panel + .panel { margin-top: .9rem; }
+  .panel > h2 {
+    margin: 0 0 .7rem;
+    font-size: .85rem;
+    font-weight: 650;
+    color: var(--dim);
+  }
+
+  /* ---- recipes ---------------------------------------------------------- */
+  .recipe {
+    width: 100%;
+    text-align: left;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: .6rem .75rem;
+    margin-bottom: .55rem;
+    cursor: pointer;
+  }
+  .recipe:hover { border-color: var(--line-strong); }
+  .recipe[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-weak); }
+  .recipe .r-name { font-weight: 600; }
+  .field-group { border: 1px solid var(--line); border-radius: 4px;
+                 padding: 6px 10px 2px; margin: 0 0 8px; }
+  .field-group legend { color: var(--dim); font-size: .82rem; padding: 0 4px; }
+  .recipe .r-mode { float: right; font-size: .72rem; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
+  .recipe .r-hint { color: var(--dim); font-size: .82rem; margin-top: .1rem; }
+
+  /* ---- run panel --------------------------------------------------------- */
+  .run-title { font-size: 1.05rem; font-weight: 650; margin: 0; }
+  .run-hint { color: var(--dim); margin: .2rem 0 0; font-size: .875rem; }
+  form.params {
+    margin-top: .9rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: .7rem .9rem;
+  }
+  .field label { display: block; font-size: .8rem; color: var(--dim); margin-bottom: .25rem; }
+  .field .control { display: flex; }
+  .field input {
+    flex: 1;
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius) 0 0 var(--radius);
+    padding: .4rem .55rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .field input:only-child { border-radius: var(--radius); }
+  .field .unit {
+    display: flex;
+    align-items: center;
+    padding: 0 .55rem;
+    background: var(--panel-2);
+    border: 1px solid var(--line-strong);
+    border-left: none;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--dim);
+    font-size: .82rem;
+  }
+  .actions { margin-top: 1rem; display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+  .btn-run {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: .5rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-run:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-run:disabled { opacity: .45; cursor: not-allowed; }
+  .run-msg { font-size: .85rem; color: var(--dim); }
+  .run-msg.ok { color: var(--ok); }
+  .run-msg.bad { color: var(--bad); }
+
+  .summary { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .75rem; display: none; }
+  .summary.show { display: block; }
+  .summary h3 { margin: 0 0 .45rem; font-size: .85rem; color: var(--dim); font-weight: 650; }
+  .summary dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .15rem 1.1rem;
+    margin: 0;
+    font-size: .875rem;
+  }
+  .summary dt { color: var(--dim); }
+  .summary dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+  /* ---- viewport ---------------------------------------------------------- */
+  .viewport { margin-top: 1rem; background: var(--port); border-radius: var(--radius); padding: .8rem; display: none; }
+  .viewport.show { display: block; }
+  .viewport img {
+    display: block;
+    width: min(100%, 38rem);
+    margin: 0 auto;
+    image-rendering: pixelated;
+    border-radius: 3px;
+  }
+  .viewport .caption {
+    text-align: center;
+    color: var(--port-text);
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: .72rem;
+    margin-top: .5rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- log ---------------------------------------------------------------- */
+  .log {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: .74rem;
+    line-height: 1.65;
+    max-height: 72vh;
+    overflow: auto;
+  }
+  .log .ev { display: flex; gap: .5rem; color: var(--dim); white-space: nowrap; }
+  .log .ev .t { flex: none; color: var(--line-strong); }
+  .log .ev .k { color: var(--text); }
+  .log .ev.hi .k { color: var(--ok); }
+  .log .ev.bad .k { color: var(--bad); }
+  .log:empty::after, .gallery:empty::after {
+    content: attr(data-empty);
+    font-family: inherit;
+    font-size: .85rem;
+    color: var(--dim);
+    white-space: normal;
+  }
+  .log:empty::after { font-family: "Segoe UI", sans-serif; }
+
+  /* ---- gallery ------------------------------------------------------------ */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .55rem; }
+  .thumb {
+    background: var(--port);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: .25rem;
+    cursor: pointer;
+  }
+  .thumb:hover { border-color: var(--accent); }
+  .thumb img { width: 100%; display: block; image-rendering: pixelated; border-radius: 3px; }
+  .thumb .g-key {
+    font-family: Consolas, monospace;
+    font-size: .58rem;
+    color: var(--port-text);
+    margin-top: .2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <span class="wordmark">AutoACEM</span>
+  <span class="instrument-id" id="instrument">Connecting…</span>
+  <span class="spacer"></span>
+  <span class="status" data-state="offline" id="status"><span class="dot"></span><span id="status-text">Offline</span></span>
+  <div class="settings">
+    <button class="gear-btn" id="gear" aria-label="Settings" aria-expanded="false">⚙</button>
+    <div class="menu" id="menu" role="menu">
+      <h3>Theme</h3>
+      <label><input type="radio" name="theme" value="light"> Light</label>
+      <label><input type="radio" name="theme" value="dark"> Dark</label>
+      <label><input type="radio" name="theme" value="system"> Match system</label>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+
+  <div class="col-left">
+    <section class="panel">
+      <h2>Recipes</h2>
+      <div id="recipes"></div>
+    </section>
+    <section class="panel">
+      <h2>Results</h2>
+      <div class="gallery" id="gallery" data-empty="Images appear here after a run."></div>
+    </section>
+  </div>
+
+  <section class="panel col-run">
+    <h2>Run</h2>
+    <p class="run-title" id="sel-title">Select a recipe</p>
+    <p class="run-hint" id="sel-hint">Pick a recipe on the left to see its parameters.</p>
+    <form class="params" id="params"></form>
+    <div class="actions">
+      <button class="btn-run" id="run-btn" disabled>Run</button>
+      <span class="run-msg" id="run-msg"></span>
+    </div>
+    <div class="summary" id="summary">
+      <h3>Result</h3>
+      <dl id="summary-dl"></dl>
+    </div>
+    <div class="viewport" id="viewport">
+      <img id="frame" alt="Acquired frame">
+      <div class="caption" id="frame-caption"></div>
+    </div>
+  </section>
+
+  <section class="panel col-log">
+    <h2>Acquisition log</h2>
+    <div class="log" id="log" data-empty="Events stream here while a recipe runs."></div>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const api = (path) => fetch(path).then((r) => {
+  if (!r.ok) throw new Error(`${r.status} ${path}`);
+  return r.json();
+});
+
+/* ---- theme -------------------------------------------------------------- */
+const THEME_KEY = "autoacem.theme";
+const media = window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(pref) {
+  const resolved = pref === "system" ? (media.matches ? "dark" : "light") : pref;
+  document.documentElement.dataset.theme = resolved;
+}
+function initTheme() {
+  const pref = localStorage.getItem(THEME_KEY) || "light";  // light is the primary theme
+  applyTheme(pref);
+  document.querySelectorAll('input[name="theme"]').forEach((radio) => {
+    radio.checked = radio.value === pref;
+    radio.addEventListener("change", () => {
+      localStorage.setItem(THEME_KEY, radio.value);
+      applyTheme(radio.value);
+    });
+  });
+  media.addEventListener("change", () => {
+    if ((localStorage.getItem(THEME_KEY) || "light") === "system") applyTheme("system");
+  });
+}
+initTheme();
+
+const gear = $("gear");
+gear.addEventListener("click", () => {
+  const open = $("menu").classList.toggle("open");
+  gear.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".settings")) {
+    $("menu").classList.remove("open");
+    gear.setAttribute("aria-expanded", "false");
+  }
+});
+
+/* ---- units --------------------------------------------------------------- */
+const UNIT_FACTOR = {
+  nm: 1e-9, um: 1e-6, mm: 1e-3, m: 1,
+  us: 1e-6, ms: 1e-3, s: 1,
+  deg: Math.PI / 180, mrad: 1e-3, rad: 1,
+  px: 1,
+};
+const UNIT_LABEL = {
+  nm: "nm", um: "µm", mm: "mm", m: "m",
+  us: "µs", ms: "ms", s: "s",
+  deg: "°", mrad: "mrad", rad: "rad",
+  px: "px",
+};
+function displayUnit(spec) {
+  const extra = spec ?? {};
+  return extra.scale || extra.unit || null;
+}
+function toDisplay(siValue, unit) {
+  if (unit == null || !(unit in UNIT_FACTOR)) return siValue;
+  const v = siValue / UNIT_FACTOR[unit];
+  return Number(v.toPrecision(10));
+}
+function toSI(displayValue, unit) {
+  if (unit == null || !(unit in UNIT_FACTOR)) return displayValue;
+  return displayValue * UNIT_FACTOR[unit];
+}
+function fieldLabel(name) {
+  const base = name.replace(/_(rad|m|s|px)$/, "").replaceAll("_", " ");
+  return base.charAt(0).toUpperCase() + base.slice(1);
+}
+function fmtValue(key, v) {
+  if (typeof v !== "number") return String(v);
+  if (key.endsWith("_m")) {
+    const a = Math.abs(v);
+    if (a >= 1e-3) return `${(v * 1e3).toFixed(2)} mm`;
+    if (a >= 1e-6) return `${(v * 1e6).toFixed(2)} µm`;
+    return `${(v * 1e9).toFixed(1)} nm`;
+  }
+  if (key.endsWith("_s")) {
+    const a = Math.abs(v);
+    if (a >= 1) return `${v.toFixed(2)} s`;
+    if (a >= 1e-3) return `${(v * 1e3).toFixed(2)} ms`;
+    return `${(v * 1e6).toFixed(2)} µs`;
+  }
+  return Number.isInteger(v) ? String(v) : v.toPrecision(5);
+}
+
+/* ---- boot ----------------------------------------------------------------- */
+const state = { recipes: [], selected: null, runId: null, evCursor: 0, polling: null };
+
+async function boot() {
+  try {
+    const health = await api("/api/health");
+    $("instrument").textContent =
+      `${health.instrument.vendor} ${health.instrument.model} — ${health.backend} backend, site ${health.site}`;
+    setStatus("ready");
+  } catch {
+    $("instrument").textContent = "Service unreachable";
+    setStatus("offline");
+    return;
+  }
+  state.recipes = await api("/api/recipes");
+  renderRecipes();
+  refreshGallery();
+}
+
+function setStatus(mode) {
+  const el = $("status");
+  el.dataset.state = mode;
+  $("status-text").textContent =
+    mode === "busy" ? "Acquiring" : mode === "fault" ? "Fault" : mode === "offline" ? "Offline" : "Ready";
+}
+
+/* ---- recipes --------------------------------------------------------------- */
+function renderRecipes() {
+  const host = $("recipes");
+  host.textContent = "";
+  for (const r of state.recipes) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "recipe";
+    card.setAttribute("aria-pressed", "false");
+    for (const [tag, cls, text] of [
+      ["span", "r-mode", r.optical_mode.toUpperCase()],
+      ["div", "r-name", r.title || r.name],
+      ["div", "r-hint", r.summary || ""],
+    ]) {
+      const part = document.createElement(tag);
+      part.className = cls;
+      part.textContent = text;
+      card.appendChild(part);
+    }
+    card.addEventListener("click", () => selectRecipe(r, card));
+    host.appendChild(card);
+  }
+}
+
+function selectRecipe(recipe, card) {
+  document.querySelectorAll(".recipe").forEach((c) => c.setAttribute("aria-pressed", "false"));
+  card.setAttribute("aria-pressed", "true");
+  state.selected = recipe;
+  $("sel-title").textContent = recipe.title || recipe.name;
+  $("sel-hint").textContent = recipe.summary || "";
+  buildForm(recipe.schema);
+  $("run-btn").disabled = false;
+  $("run-msg").textContent = "";
+  $("run-msg").className = "run-msg";
+  $("summary").classList.remove("show");
+  $("viewport").classList.remove("show");
+}
+
+// A workflow composed of workflows nests its children's Params, and pydantic
+// writes those as $ref into $defs. Reading only spec.type turned each child
+// into an empty text box: every one of its parameters unreachable, and
+// anything typed there rejected by the engine after a 202.
+function unwrap(spec, defs) {
+  if (spec.$ref) {
+    const name = String(spec.$ref).split("/").pop();
+    const rest = { ...spec };
+    delete rest.$ref;
+    return { ...(defs[name] ?? {}), ...rest };
+  }
+  const branches = spec.allOf ?? spec.anyOf;
+  if (Array.isArray(branches)) {
+    const real = branches.filter((b) => b && b.type !== "null");
+    if (real.length === 1) {
+      const rest = { ...spec };
+      delete rest.allOf;
+      delete rest.anyOf;
+      return { ...unwrap(real[0], defs), ...rest };
+    }
+  }
+  return spec;
+}
+
+function buildForm(schema, host, defs, prefix) {
+  host = host ?? $("params");
+  defs = defs ?? schema.$defs ?? {};
+  prefix = prefix ?? "";
+  if (!prefix) host.textContent = "";
+  for (const [name, raw] of Object.entries(schema.properties ?? {})) {
+    const spec = unwrap(raw, defs);
+    if (spec.type === "object" && spec.properties) {
+      const group = document.createElement("fieldset");
+      group.className = "field-group";
+      const legend = document.createElement("legend");
+      legend.textContent = fieldLabel(name);
+      group.appendChild(legend);
+      host.appendChild(group);
+      buildForm(spec, group, defs, prefix + name + ".");
+      continue;
+    }
+    const unit = displayUnit(spec);
+    const path = prefix + name;
+    const wrap = document.createElement("div");
+    wrap.className = "field";
+    const label = document.createElement("label");
+    label.htmlFor = "f-" + path;
+    label.textContent = fieldLabel(name);
+    const control = document.createElement("div");
+    control.className = "control";
+    const input = document.createElement("input");
+    input.id = "f-" + path;
+    input.name = path;
+    input.dataset.kind = spec.type ?? "string";
+    input.dataset.unit = unit ?? "";
+    if (spec.type === "integer" || spec.type === "number") {
+      input.type = "number";
+      input.step = "any";
+    } else if (spec.type === "boolean") {
+      input.type = "checkbox";
+      input.checked = Boolean(spec.default);
+    } else {
+      input.type = "text";
+    }
+    if (spec.default !== undefined && spec.type !== "boolean") {
+      input.value = (spec.type === "number" || spec.type === "integer")
+        ? toDisplay(spec.default, unit) : spec.default;
+    }
+    control.appendChild(input);
+    if (unit && UNIT_LABEL[unit] && unit !== "px") {
+      const u = document.createElement("span");
+      u.className = "unit";
+      u.textContent = UNIT_LABEL[unit];
+      control.appendChild(u);
+    }
+    wrap.append(label, control);
+    host.appendChild(wrap);
+  }
+}
+
+function collectParams() {
+  const params = {};
+  for (const input of $("params").querySelectorAll("input")) {
+    const kind = input.dataset.kind;
+    if (kind !== "boolean" && input.value === "") continue;
+    const unit = input.dataset.unit || null;
+    let value;
+    if (kind === "integer") value = parseInt(input.value, 10);
+    else if (kind === "number") value = toSI(parseFloat(input.value), unit);
+    else if (kind === "boolean") value = input.checked;
+    else value = input.value;
+    // Dotted names put a child workflow's parameters back where its Params
+    // model expects them.
+    const path = input.name.split(".");
+    let target = params;
+    for (const part of path.slice(0, -1)) {
+      target[part] = target[part] ?? {};
+      target = target[part];
+    }
+    target[path[path.length - 1]] = value;
+  }
+  return params;
+}
+
+/* ---- run lifecycle ---------------------------------------------------------- */
+$("run-btn").addEventListener("click", async () => {
+  if (!state.selected) return;
+  $("run-btn").disabled = true;
+  $("run-msg").className = "run-msg";
+  $("run-msg").textContent = "Starting…";
+  try {
+    const resp = await fetch("/api/runs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ recipe: state.selected.name, params: collectParams() }),
+    });
+    const body = await resp.json();
+    if (!resp.ok) throw new Error(body.detail ?? resp.status);
+    state.runId = body.run_id;
+    state.evCursor = 0;
+    $("log").textContent = "";
+    setStatus("busy");
+    $("run-msg").textContent = "Running…";
+    watchRun(body.run_id);
+  } catch (err) {
+    $("run-msg").className = "run-msg bad";
+    $("run-msg").textContent = "Could not start: " + err.message;
+    $("run-btn").disabled = false;
+  }
+});
+
+/* One SSE connection per run replaces hundreds of poll round trips; plain
+   polling remains as the fallback when the stream cannot be established. */
+function watchRun(runId) {
+  const es = new EventSource(`/api/runs/${runId}/stream`);
+  let finished = false;
+  es.onmessage = (msg) => appendEvents([JSON.parse(msg.data)]);
+  es.addEventListener("state", (msg) => {
+    finished = true;
+    es.close();
+    finishRun(JSON.parse(msg.data));
+  });
+  es.onerror = () => {
+    es.close();
+    if (!finished) state.polling = setInterval(pollRun, 600);
+  };
+}
+
+function finishRun(run) {
+  $("run-btn").disabled = false;
+  // A stopped run is a terminal state of its own, not a failure: the column
+  // was restored and whatever it archived stands, so it shows its data.
+  if (run.state === "succeeded" || run.state === "stopped") {
+    const stopped = run.state === "stopped";
+    const restoreFailed = run.result?.summary?.restore_failed;
+    setStatus(restoreFailed ? "fault" : "ready");
+    $("run-msg").className = restoreFailed ? "run-msg bad" : "run-msg ok";
+    $("run-msg").textContent = restoreFailed
+      ? `Stopped, but state restore FAILED: ${restoreFailed}`
+      : stopped
+        ? (run.result?.summary?.kept?.length
+            ? `Stopped — kept ${run.result.summary.kept.join(", ")}`
+            : "Stopped — nothing kept; archived data stands")
+        : "Finished";
+    showSummary(run.result);
+    refreshGallery();
+    const keys = run.result?.data_keys ?? [];
+    if (keys.length) showFrame(keys[keys.length - 1]);
+  } else {
+    setStatus("fault");
+    $("run-msg").className = "run-msg bad";
+    $("run-msg").textContent = run.error ?? "Failed";
+  }
+}
+
+async function pollRun() {
+  try {
+    const [run, ev] = await Promise.all([
+      api(`/api/runs/${state.runId}`),
+      api(`/api/runs/${state.runId}/events?after=${state.evCursor}`),
+    ]);
+    appendEvents(ev.events);
+    state.evCursor = ev.next;
+    if (run.state === "running") return;
+    clearInterval(state.polling);
+    finishRun(run);
+  } catch { /* transient poll error: keep polling */ }
+}
+
+const LOG_DOM_CAP = 400;  // a long atlas run emits thousands of events; the DOM keeps a tail
+
+function appendEvents(events) {
+  const log = $("log");
+  for (const e of events) {
+    const line = document.createElement("span");
+    line.className =
+      e.kind === "recipe.finished" ? "ev hi" :
+      e.kind === "recipe.failed" ? "ev bad" :
+      e.kind === "recipe.stopped" ? "ev hi" : "ev";
+    const t = new Date(e.time).toLocaleTimeString("en-GB");
+    const detail = e.kind === "command" ? (e.payload.name ?? "") : "";
+    line.innerHTML = `<span class="t">${t}</span><span class="k">${e.kind}</span><span>${detail}</span>`;
+    log.appendChild(line);
+  }
+  while (log.childElementCount > LOG_DOM_CAP) log.removeChild(log.firstElementChild);
+  if (events.length) log.scrollTop = log.scrollHeight;
+}
+
+function showSummary(result) {
+  const dl = $("summary-dl");
+  dl.textContent = "";
+  const rows = { recipe: result.recipe, ...result.summary };
+  for (const [k, v] of Object.entries(rows)) {
+    const dt = document.createElement("dt");
+    dt.textContent = fieldLabel(k);
+    const dd = document.createElement("dd");
+    dd.textContent = fmtValue(k, v);
+    dl.append(dt, dd);
+  }
+  $("summary").classList.add("show");
+}
+
+/* ---- images ------------------------------------------------------------------ */
+function showFrame(key) {
+  // Frames are immutable server-side (ETag + immutable cache), no cache busting.
+  $("frame").src = `/api/data/${encodeURIComponent(key)}/frames/0.png`;
+  $("frame-caption").textContent = key;
+  $("viewport").classList.add("show");
+}
+
+let gallerySignature = "";
+
+async function refreshGallery() {
+  try {
+    const { keys } = await api("/api/data");
+    const shown = keys.slice(-9).reverse();
+    const signature = shown.join("|");
+    if (signature === gallerySignature) return;  // nothing new: skip the DOM rebuild
+    gallerySignature = signature;
+    const gallery = $("gallery");
+    gallery.textContent = "";
+    for (const key of shown) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "thumb";
+      b.title = key;
+      b.innerHTML =
+        `<img src="/api/data/${encodeURIComponent(key)}/frames/0.png?size=128" alt="" loading="lazy">` +
+        `<div class="g-key">${key}</div>`;
+      b.addEventListener("click", () => showFrame(key));
+      gallery.appendChild(b);
+    }
+  } catch { /* gallery is best-effort */ }
+}
+
+boot();
+</script>
+</body>
+</html>

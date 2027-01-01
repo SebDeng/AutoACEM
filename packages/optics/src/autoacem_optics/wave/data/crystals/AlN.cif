@@ -1,0 +1,28 @@
+# Aluminium nitride, wurtzite (P6_3mc, No. 186).
+# a = 3.1117 A, c = 4.9788 A (en.wikipedia.org/wiki/Aluminium_nitride); u = 0.382 assumed.
+# B: ASSUMED 0.5 A^2 for every atom (the scene package's value), not a measurement.
+# Every atom of the cell is listed (from autoacem_scene.crystals), so the
+# identity is the only operation needed.
+data_AlN
+_chemical_formula_sum 'Al N'
+_space_group_name_H-M_alt 'P 1'
+_cell_length_a 3.1117
+_cell_length_b 3.1117
+_cell_length_c 4.9788
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+loop_
+_space_group_symop_operation_xyz
+'x, y, z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+Al1 Al 0.333333 0.666667 0.000000 0.5
+Al2 Al 0.666667 0.333333 0.500000 0.5
+N1 N 0.333333 0.666667 0.382000 0.5
+N2 N 0.666667 0.333333 0.882000 0.5

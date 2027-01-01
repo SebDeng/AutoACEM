@@ -1,0 +1,9 @@
+# AutoScript offline-simulator backend (any machine with the AutoScript
+# server running locally; localhost is not a site constant).
+# On a microscope's own computer, localhost is the real column: do not open this file there (docs/SAFETY.md).
+name: dev-autoscript-offline
+backend:
+  kind: autoscript
+  host: localhost
+data:
+  root: outputs

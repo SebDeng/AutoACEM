@@ -1,0 +1,173 @@
+# The twin as the trial's world (DESIGN §3.35): a lamella on a half grid, on a goniometer
+# with the coupling and backlash of a real one. For rehearsing `autoacem trial` and for
+# tests; it claims nothing about a loaded specimen. The numbers are typical of a 300 kV
+# probe-corrected column. Measure your own before you compare the twin with it.
+#
+# The four standalone tools run on this twin too (trial/twin_tools.py), so a whole trial can be
+# rehearsed in one world:
+#     autoacem trial --config configs/twin-trial.yaml rehearse --session <a folder>
+name: twin-trial
+backend:
+  kind: twin
+  sample: half_grid
+  seed: 42
+  lamella_count: 2
+  carrier: vendor
+  carrier_response: measured
+  time_scale: 0.0
+  stage_travel_m: 9.90e-4
+  # The trial's beam energy. The crystal's Kikuchi table is for it, and the TEM looks'
+  # scattering follows it.
+  ht_v: 300.0e3
+  # The probe at that energy and this aperture, not the twin's legacy 200 kV.
+  projected_probe: analytic
+  # What reaches the screen in the LM lens series, where the objective lens is off: the
+  # direct beam and little else, which is why a bent crystal shows its contours there. An
+  # assumed value: 4 mrad is below every reflection of SrTiO3 at 300 kV.
+  tem:
+    optics:
+      lm_acceptance_rad: 4.0e-3
+    # The condenser apertures, with C2 70 in: that is where probe_current_a's 87.5 pA and
+    # aperture_rad's 30 mrad hold. From there the beam's current follows spot, gun lens and
+    # C2, and the semi-angle follows C2 (DESIGN §3.45). The current also falls with the cold
+    # FEG after its flash (§3.46).
+    apertures:
+      C1: {names: ["2000", "1000"], inserted: "2000"}
+      C2: {names: ["150", "70", "50", "20"], inserted: "70"}
+      C3: {names: ["1000", "100", "50"], inserted: "1000"}
+      objective: {names: ["100", "40", "20", "10"]}
+      SA: {names: ["800", "200", "40", "10"]}
+  # The lamellae as the trial meets them: a thin window, a thick rim, a Pt cap. The
+  # defaults are a typical lift-out (`LamellaSpec`).
+  lamella:
+    # The stage tilt that puts [001] along the beam, about 9 degrees from zero tilt
+    # (zonewalk's scenario, `zone_tilt_deg`).
+    zone_tilt_deg: [6.9, -6.4]
+  # The HAADF as an analogue detector: at this scale the Pt cap reads about 21000 counts
+  # (stemfocus's scenario) and the thick rim saturates.
+  haadf_full_scale_counts: 80000
+  # A scan puts the beam on the specimen whatever the blanker reads, so a parked scan
+  # exposes too. `image-field` takes its frames from a blanked start for that reason.
+  scan_ignores_blanker: true
+  # With the column valves closed no beam reaches the specimen, and a STEM frame is pixel
+  # noise (DESIGN §3.37).
+  beam_needs_valves: true
+  # The FluCam's look at the diffraction plane in STEM (zonewalk's scenario): the disc's
+  # place and size on the raw 1024 px frame, the pole's 41 px a degree with beta's backlash
+  # taken out, and the look the levels belong to: 1.0 s at 87.5 pA, zonewalk's own exposure.
+  # `star_turn_deg` is where the crystal's first axis shows on the camera: 52, because the
+  # narrow strong bands at 7 and 97 degrees are {110} (DESIGN §3.35, piece 4).
+  zone_look:
+    disc_px: [518.0, 498.0]
+    disc_radius_px: 82.0
+    pole_px_per_deg: [[16.0, 40.0], [40.0, -18.0]]
+    star_turn_deg: 52.0
+    reference_charge_c: 8.75e-11
+  # The probe: its current, and the source and chromatic blur added to a coherent probe
+  # (30.5 and 20.7 pm in probetune's profile; together 36.9 pm, a D50 being a Gaussian's
+  # FWHM).
+  probe_current_a: 87.5e-12
+  noise:
+    source_fwhm_m: 36.9e-12
+    # The specimen's drift (DESIGN §3.36), as configs/twin-weather.yaml holds it: ~0.2 um/min
+    # right after a move, ~25 nm/min a minute on, ~1.5 nm/min settled. A shorter move than
+    # 0.5 um rings in proportion.
+    drift_velocity_m_per_s: [2.0e-11, -1.5e-11]
+    drift_settle_amplitude_m: 100.0e-9
+    drift_settle_time_s: 30.0
+    drift_settle_reach_m: 0.5e-6
+  # The column's weather, on by default in this world. The same values as
+  # configs/twin-weather.yaml, which lays it on other twins; a test that needs the world still
+  # uses twin_weather.still. A1 drifts about 2.6 nm in 29 min with nothing written, and the
+  # focus creeps 1-3 nm/min after moves; the other terms drift within the tableau's noise.
+  weather:
+    probe_drift:
+      A1: {speed_m_per_s: 1.57e-12, turn_s: 1200.0}
+      B2: {speed_m_per_s: 2.0e-12, turn_s: 1800.0}
+      C1: {speed_m_per_s: 0.83e-12, turn_s: 1200.0}
+    focus_settle_m: 6.0e-9
+    focus_settle_time_s: 180.0
+  # What the column spends around its beam time (DESIGN §3.36). A frame costs its scan, a
+  # readout of ~1.5 s and ~2 us a pixel: 3.2 s for a 512 px frame of the focus search (1.05 s
+  # of scan), ~6 s for a 1024 px frame of stemfocus (2.1 s), 7.3 s for one of the image's stack
+  # (4.2 s). A Z write takes ~0.7 s and each leg of stemnav's two-leg moves ~1.75 s; a tilt of
+  # alpha 2.7 deg 4.4 s, of beta 1.7 deg 6.9 s. A defocus write and its settle fit in ~0.15 s.
+  # With them, image-field's search and stack take ~3.6 min on this twin.
+  # A stage move's time is the model action_time's (DESIGN §3.43: by distance, with Z and tilt
+  # of their own), so stage_settle_s and tilt_settle_s below count only in a world that turns
+  # it off.
+  clock:
+    acquire_overhead_s: 1.5
+    acquire_per_pixel_s: 2.0e-6
+    stage_settle_s: 1.5
+    tilt_settle_s: 4.0
+    optics_settle_s: 0.15
+  # The corrector, as part of the probe. Both blocks are probetune's reload scenario
+  # (sim_acem_reload.toml): the aberrations after an alignment is reloaded, and what the first
+  # write then adds. Metres; WD in radians.
+  corrector:
+    start:
+      C1: [13.988e-9, 0.0]
+      A1: [18.350e-9, -2.233e-9]
+      B2: [-101.045e-9, -126.135e-9]
+      A2: [164.933e-9, -32.249e-9]
+      C3: [-3.744e-6, 0.0]
+      S3: [-0.184e-6, 0.166e-6]
+      A3: [-0.130e-6, 0.127e-6]
+      D4: [0.430e-6, 0.510e-6]
+      B4: [1.614e-6, 4.269e-6]
+      A4: [1.556e-6, 0.622e-6]
+      WD: [3.418e-3, 4.410e-3]
+    first_write_kick:
+      C1: [2.024e-9, 0.0]
+      A1: [4.819e-9, -5.943e-9]
+      B2: [9.766e-9, 56.366e-9]
+      A2: [35.424e-9, 11.401e-9]
+      C3: [0.916e-6, 0.0]
+      S3: [-0.130e-6, -0.140e-6]
+      A3: [-0.066e-6, -0.138e-6]
+      D4: [-1.786e-6, 0.722e-6]
+      B4: [-2.679e-6, -6.303e-6]
+      A4: [-0.894e-6, -0.263e-6]
+      WD: [1.613e-3, 0.817e-3]
+  stage:
+    kinematics: goniometer
+    # The lamella sits off the holder's plane, so after `reset` (Z = 0) the trial has a
+    # height to find: the eucentric Z reads about -7.5 um (stemnav's scenario, stage z
+    # -7.5 um).
+    specimen_height_m: 5.9e-6
+    # zonewalk's profile: where beta's axis lies in X.
+    beta_axis_x_m: 21.0e-6
+    # stemfocus's scenario: focus per um of Z read-back, and per unit of the objective's
+    # defocus. Both rest on a 30 mrad semi-angle.
+    z_scale: 0.79
+    defocus_scale: 1.37
+    # +0.033 um of Y per um of Z, in the read-back too.
+    z_to_y: 0.033
+    # x, y and Z.
+    backlash_m: [0.39e-6, 0.39e-6, 0.9e-6]
+    # 0.3 deg: a beta tilt after a reversal falls short by this much (zonewalk).
+    beta_backlash_rad: 5.2e-3
+    # Moves under 0.3 um land at about 40 % of what was asked (zonewalk).
+    short_move_m: 0.3e-6
+    short_response: 0.4
+tem:
+  # How a stage move shows on the twin's camera: +X moves the picture right and +Y moves
+  # it up. The default is the other way on both axes.
+  stage_to_image: [[1.0, 0.0], [0.0, -1.0]]
+gui:
+  kind: twin
+  step_period_s: 0
+  flash_settle_s: 0
+  level_period_s: 0
+trial:
+  flash_settle_s: 0
+  current_settle_s: 0
+  # A tool's seed is its own simulator's, used when a step calls the tool outside a rehearsal.
+  # In a rehearsal the tools run on the twin: probetune's tableau noise is then drawn afresh at
+  # each call from the world's seed (backend.seed), with this seed as a base
+  # (trial/twin_tools.py, _opening_seed), and the other three's seeds reach nothing.
+  stemnav: {backend: sim, seed: 1}
+  stemfocus: {backend: sim, seed: 1}
+  zonewalk: {backend: sim, seed: 1}
+  probetune: {backend: sim, seed: 1}

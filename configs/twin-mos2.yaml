@@ -1,0 +1,29 @@
+# Development site backed by the digital twin's monolayer MoS2 sample — the
+# atomic-resolution stage: at tens-of-nm fields of view one honeycomb grain
+# resolves into Mo and S2 columns (a = 0.316 nm) with a sprinkling of sulphur
+# vacancies for landmarks, and a parked probe leaves a visible mark on it. At
+# survey magnification the lattice is not sampled, so the film reads flat.
+# No hardware required.
+name: dev-twin-mos2
+backend:
+  kind: twin
+  seed: 42
+  sample: mos2
+  vacancy_fraction: 0.005
+  time_scale: 1.0  # realistic pacing: scan duration + recorded overheads (0 = instant)
+data:
+  root: outputs
+survey:
+  revision: dev-twin-mos2-survey-v1
+  stage_envelope:
+    center_x_m: 0.0
+    center_y_m: 0.0
+    radius_m: 9.90e-4
+  budget:
+    default_total_frames: 80
+    maximum_total_frames: 400
+  cost_models:
+    - name: twin-recorded-overhead
+      stop_s: 0.70
+      stage_speed_m_s: 8.25e-5
+      provenance: twin pacing plus measured manual-stage speed

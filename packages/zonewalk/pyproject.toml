@@ -1,0 +1,31 @@
+[project]
+name = "zonewalk"
+version = "0.1.0"
+description = "Get a crystal on zone at the place being imaged: walk the parked probe to the on-zone patch, bring it to the field's centre, with the dose budgeted"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sebastian Deng" }]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+# The SmartCam camera is cut from a screenshot of Velox; nothing else needs it.
+velox = ["pillow>=10"]
+
+[project.scripts]
+zonewalk = "zonewalk.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zonewalk"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

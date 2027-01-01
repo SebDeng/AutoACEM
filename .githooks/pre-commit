@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# AutoACEM pre-commit hook (CLAUDE.md, "Collaboration"). Active once
+# `git config core.hooksPath .githooks` is set; Claude Code sets it at session
+# start (.claude/settings.json) and `autoacem doctor` reports it.
+set -uo pipefail
+
+branch=$(git symbolic-ref --quiet --short HEAD || true)
+case "$branch" in
+  main|master)
+    echo "pre-commit: no commits on '$branch'. Work on a branch:" >&2
+    echo "  git switch -c <your-name>/<topic>" >&2
+    exit 1
+    ;;
+esac
+
+status=0
+
+# Large files: data and big binaries stay out of git (.gitignore lists the data types).
+limit=$((5 * 1024 * 1024))
+while IFS= read -r -d '' path; do
+  size=$(git cat-file -s ":$path" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$limit" ]; then
+    echo "pre-commit: '$path' is $((size / 1024 / 1024)) MB; the limit is 5 MB. Keep data outside git." >&2
+    status=1
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=AM)
+
+# Secrets: private keys and API tokens in the lines being added.
+if git diff --cached -U0 --diff-filter=AM | grep -E '^\+' | grep -E -q -- \
+  '-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-ant-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|hf_[A-Za-z0-9]{30,}'; then
+  echo "pre-commit: the staged changes contain what looks like a private key or an API token." >&2
+  echo "  Keys live in .env.local (gitignored) or the OS keyring, never in the repository." >&2
+  status=1
+fi
+
+exit $status

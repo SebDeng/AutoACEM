@@ -1,0 +1,116 @@
+# The ACEM Spectra Ultra at 300 kV, STEM, HAADF.
+# Every number carries its source. No address and no switch lives here: the policy below is off, and a site turns
+# it on with a local file (see TOOL-CARD.md). Sources, by short name:
+#   OV      HAADF overviews of one lamella with a Pt cap (tests/data): 1024 px, 2 us, AutoACEM frames, each with its
+#           stage, tilt, field and scan rotation
+#   ZW      packages/zonewalk: its profile and geometry.py
+#   CO      AutoACEM's `tem centre-on` (src/autoacem/tem/commands.py)
+# "This tool's" marks a choice made here, not a measurement.
+# For another column, copy this file, change what differs, and pass it with --profile. [map] comes from
+# `stemnav calibrate`; what is most likely to differ besides is [frame], [fov], [moves] and [limits].
+
+[profile]
+name = "ACEM Spectra Ultra, 300 kV, STEM HAADF"
+source = "recorded overviews, read offline"
+
+[frame]
+px = 1024                # OV: every overview
+dwell_s = 2.0e-6         # OV: 2.1 s a frame
+detector = "HAADF"
+min_structure = 0.3      # ZW: 0.97 on a specimen, 0.06 with the valves closed. OV read 0.93 to 0.98
+saturated_counts = 65000.0
+max_saturated = 0.6      # this tool's. OV registered with up to 42 % saturated (the Pt, at a high detector gain)
+keep = true
+
+[register]
+# The edge map's scale on the specimen. At 5 nm (1 px of a 5.56 um field) OV's pairs read right; at 16 to 22 nm the
+# long smooth edges of the saturated Pt took over, and the 2.78 um field inside the 5.56 um one read 1.2 um wrong.
+lowpass_nm = 5.0
+min_quality = 8.0        # ZW: below it a frame does not register. OV's right pairs read 52 to 171
+max_ambiguity = 0.75     # OV: the right pairs 0.30 to 0.52; across a change of gain one read 0.99, and wrong
+reach = 0.7              # this tool's: a shift of more than 0.7 of the field shares too little of it
+
+[fov]
+min_nm = 500.0           # navigate on fields of about 0.5 to 6 um; under it a lattice aliases
+max_nm = 11000.0         # OV's largest overview. Registration was read on 5.56 um fields, and 2.78 um inside one
+tolerance = 0.02         # stemfocus: a written field reads back within 2 %
+
+[stale]
+tilt_deg = 0.05          # CO: a reference is refused after alpha or beta moved 0.05 deg. OV's read-backs held to 0.001 deg
+rotation_deg = 0.05      # this tool's: the scan rotation is read back exactly (OV: -20.000 deg)
+field = 0.01             # this tool's: the reference's pixel is the field's
+max_away = 0.6           # this tool's: further than 0.6 of the field from the reference's place, it is out of view
+
+[goto]
+tol_nm = 30.0            # ZW: the centring runs ended 16 to 30 nm off
+rounds = 6               # ZW: the runs took 1 to 5
+settle_s = 2.0           # ZW: its settle after a move
+max_move_um = 5.0        # ZW: it refuses a move over 5 um. A guard, not a limit of the stage: see [open]
+worse_factor = 1.25      # ZW: centre_plan stops when a move made it worse by more than 1.25 x + 50 nm
+worse_margin_nm = 50.0
+min_agreement = 0.5      # this tool's: a move whose shift is more than 60 deg off the map's prediction stops the run
+check_above_nm = 150.0   # this tool's: a predicted shift under this is not judged by its direction
+edge_margin = 0.1        # this tool's: a target within 0.1 of the field of the reference's edge is refused
+
+[moves]
+# This tool's: every axis that moves ends with a +approach leg, so the backlash is taken up the same way every time and
+# no leg is short. OV: a reversal lost 0.39 um; 200 to 400 nm is usual. See [open].
+approach_um = 1.0
+min_leg_um = 0.3         # steps below 0.3 um are lost; ZW saw 0.05 to 0.13 um moves land at about 40 %
+landing_tolerance_um = 0.1  # OV: the read-back showed 3.003 for a 3 um move and 1.518 for 1.5; a worse one did not go out
+# This tool's: before its first frame a run moves x and y by -1 um and back, so the play is taken up upward before anything
+# is measured. Without it the first move carries the stage's unknown history, up to one backlash, and a short first move
+# can go the wrong way (the simulator shows it). See [open].
+preload = true
+
+[calibrate]
+step_fraction = 0.25     # this tool's: 1.39 um on a 5.56 um field. OV's 1.5 um y move read at quality 171
+min_step_um = 1.0        # a shorter test move is not much longer than the backlash, and its map can be wrong
+max_step_fraction = 0.4  # this tool's: the shift stays well inside the reach
+min_shift_px = 20.0      # this tool's
+max_disagreement = 0.2   # this tool's: the out and back estimates of a column agree within 20 %
+max_return_nm = 300.0    # this tool's: about the backlash, which the approach should have taken up
+
+[map]
+# Image nm per stage nm: rows image x, y; columns stage x, y; AutoACEM frames (x right, y down the picture).
+# OV, at scan rotation -20 deg, alpha 1.0, beta 0, 5.56 um, from three moves: -3.00 um x, +1.51 um y, and
+# (-0.60, +1.12) um, whose frame is a 2.78 um field inside the 5.56 um one. The -3 um move reversed x, so the fit takes
+# 0.39 um off it (fitted, rms 7 nm; without it, x reads 0.78 and the rms is 33 nm). Columns 0.890 and 0.956, 88.8 deg
+# apart. Turned to scan rotation 0 it is [[-0.844, 0.284], [-0.282, -0.913]]: +X moves the picture left 0.84 and up 0.28,
+# +Y up 0.91 and right 0.28. It predicts two moves made at scan rotation 0 (alpha 6.9, beta -6.4) within 90 nm over
+# 1.5 um (a pure x move) and 400 nm over 2.5 um (a diagonal after a reversal). zonewalk's map points its columns to -164.4
+# and -74.2 deg, this one at 0 to -161.5 and -72.8 deg.
+matrix = [[-0.8895, -0.0458], [0.0239, -0.9548]]
+scan_rotation_deg = -20.0
+field_nm = 5560.0
+convention = "autoacem"
+tilt_deg = [1.0, 0.0]
+measured = "2026-11-05"
+source = "HAADF overviews at scan rotation -20 deg (tests/test_stemnav_real.py)"
+# The scan rotation turns the raster and nothing else, so a map is turned with it. OV: from -20 to 0 deg the content
+# turned +20 deg (x toward y), by the moves and by the frames' spectra. Turning it the other way predicts a later
+# move 2.1 um wrong.
+rotate = true
+rotation_sense = 1
+handedness = 1           # OV: the determinant is +0.85 in these frames; a map from frames flipped the other way reads < 0
+max_field_ratio = 4.0    # this tool's: a map measured at 5.56 um drives fields of 1.39 to 22 um
+tilt_note_deg = 5.0      # this tool's: further than this from the map's tilt, the result says so
+scale_range = [0.6, 1.4] # this tool's: OV's columns read 0.89 and 0.96; ZW's 1 um moves 0.58 and 0.88 with backlash
+max_skew_deg = 25.0      # this tool's: OV 88.8 deg apart at alpha 1, about 100 deg at alpha 6.9 and beta -6.4
+
+[limits]
+# Alpha's bound is the holder's rating, and it is enforced whatever the column reads: the column reads the goniometer's
+# range (+-80.1), which is wider than the holder may go. Put your own holder's rating here. Beta and the stage's travel
+# are what the column reads (stage.get_axis_limits), and the tool adds no narrower bound of its own.
+alpha_deg = 35.0         # the holder's rating
+
+[policy]
+frames = "off"           # shipped off. A local policy file turns on what a site allows
+moves = "off"
+
+# What nobody has said. An unknown limit means stop and ask, so each stays open until a local policy names it in
+# `confirmed`, and a column run that moves the stage is refused until then. The answer goes in that file's comment.
+[open]
+stage_move_cap = "5 um a leg, by relative moves: this tool's guard, as zonewalk's. Is that right for this stage, or do moves this long need another kind of move?"
+stage_approach_legs = "Every axis that moves ends with a +1 um leg, and a run starts with x and y -1 um and back (the preload), so the stage travels up to 1.6 um more than a move needs, and a move toward - is at most 4 um so that no leg passes the 5 um cap. The first watched run on a column checks that it takes the 0.2-0.4 um backlash up."
+stage_first_run_watched = "Who watches the first stage moves? AutoScript cannot stop a stage move in progress."
